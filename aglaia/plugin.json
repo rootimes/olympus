@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aglaia",
+  "version": "0.1.0",
+  "description": "Implement UI components and local interactions, and check keyboard access, responsive layouts and localized rendering."
+}

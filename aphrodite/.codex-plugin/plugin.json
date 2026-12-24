@@ -1,0 +1,12 @@
+{
+  "name": "aphrodite",
+  "version": "0.1.0",
+  "description": "Design and implement application interfaces, evaluate usability and accessibility, and review responsive and localized layouts.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Aphrodite",
+    "shortDescription": "Application UI design, implementation and UX review",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

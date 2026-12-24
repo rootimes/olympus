@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aphrodite",
+  "version": "0.1.0",
+  "description": "Design and implement application interfaces, evaluate usability and accessibility, and review responsive and localized layouts."
+}

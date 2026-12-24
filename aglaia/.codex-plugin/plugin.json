@@ -1,0 +1,12 @@
+{
+  "name": "aglaia",
+  "version": "0.1.0",
+  "description": "Implement UI components and local interactions, and check keyboard access, responsive layouts and localized rendering.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Aglaia",
+    "shortDescription": "UI implementation and preview checks across layouts and locales",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
