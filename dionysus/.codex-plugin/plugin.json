@@ -1,0 +1,12 @@
+{
+  "name": "dionysus",
+  "version": "0.1.0",
+  "description": "Challenge assumptions, reframe problems, generate unconventional ideas across domains and compare their tradeoffs.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dionysus",
+    "shortDescription": "Reframing, creative alternatives and tradeoffs",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

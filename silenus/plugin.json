@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "silenus",
+  "version": "0.1.0",
+  "description": "Generate distinct candidate ideas under supplied constraints and describe their assumptions and limitations."
+}

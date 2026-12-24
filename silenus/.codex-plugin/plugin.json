@@ -1,0 +1,12 @@
+{
+  "name": "silenus",
+  "version": "0.1.0",
+  "description": "Generate distinct candidate ideas under supplied constraints and describe their assumptions and limitations.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Silenus",
+    "shortDescription": "Candidate ideas, assumptions and limitations",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
