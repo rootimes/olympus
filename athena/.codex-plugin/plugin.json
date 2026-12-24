@@ -1,0 +1,13 @@
+{
+  "name": "athena",
+  "version": "0.1.0",
+  "description": "Draft and manage development tickets, plan workflows, sequence dependencies and coordinate requested handoffs.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Athena",
+    "shortDescription": "Delivery planning, teamwork and version control",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

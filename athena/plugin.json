@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "athena",
+  "version": "0.1.0",
+  "description": "Draft and manage development tickets, plan workflows, sequence dependencies and coordinate requested handoffs."
+}

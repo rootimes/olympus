@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nike",
+  "version": "0.1.0",
+  "description": "Check delivery evidence and calculate progress and flow metrics from supplied records. Report gaps to Athena."
+}

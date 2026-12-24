@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "athena_plane": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/plane_mcp.py"],
+      "env_vars": ["CODEX_HOME", "PLANE_BASE_URL"]
+    }
+  }
+}
