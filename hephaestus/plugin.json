@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hephaestus",
+  "version": "0.1.0",
+  "description": "Design application systems, APIs and data models, diagnose defects and performance issues, and implement and review code changes."
+}

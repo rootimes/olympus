@@ -1,0 +1,12 @@
+{
+  "name": "talos",
+  "version": "0.1.0",
+  "description": "Implement scoped application changes and data migrations, upgrade dependencies and verify local builds.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Talos",
+    "shortDescription": "Code changes, migrations, dependencies and local builds",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

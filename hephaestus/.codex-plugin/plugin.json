@@ -1,0 +1,12 @@
+{
+  "name": "hephaestus",
+  "version": "0.1.0",
+  "description": "Design application systems, APIs and data models, diagnose defects and performance issues, and implement and review code changes.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hephaestus",
+    "shortDescription": "Application design, coding, debugging and performance",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
