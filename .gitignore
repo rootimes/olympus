@@ -1,0 +1,17 @@
+# Local configuration and credentials
+/.codex/
+/.playwright-mcp/
+*.config.toml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated packages, isolated runtimes and hosted site copies
+/*/.build/
+/*/.build-*/
+__pycache__/
+*.pyc
+.venv/
+/sites/
