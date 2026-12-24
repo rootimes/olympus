@@ -1,0 +1,15 @@
+<aside id="demeter" class="demeter" aria-label="${assistant_name}">
+  <section id="demeter-panel" class="demeter-panel" aria-label="${assistant_name}" hidden>
+    <div class="demeter-heading" data-demeter-drag><img class="demeter-heading-avatar" src="${avatar_src}" alt="" width="38" height="38" draggable="false"><div class="demeter-title"><h2>${assistant_name}</h2><small>⠿ ${drag_label}</small></div><button type="button" data-demeter-close aria-label="${collapse_label}">×</button></div>
+    <div id="demeter-tools" class="demeter-content" aria-label="${tools_label}">
+      <div class="demeter-tool-grid">
+        ${tool_buttons}
+      </div>
+      <div class="demeter-detail"></div>
+      ${scroll_buttons}
+    </div>
+  </section>
+  <button id="demeter-launch" class="demeter-launch" type="button" aria-controls="demeter-panel" aria-expanded="false" aria-label="${assistant_name}" title="${assistant_name} · ${drag_label}"><img src="${avatar_src}" alt="" width="72" height="72" draggable="false"><span class="site-sr-only">${assistant_name}</span></button>
+  <span class="site-sr-only" role="status" aria-live="polite" data-demeter-status></span>
+</aside>
+<script id="demeter-config" type="application/json">${config_json}</script>

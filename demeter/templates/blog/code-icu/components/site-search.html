@@ -1,0 +1,6 @@
+<dialog id="site-search-dialog" class="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="site-search-heading"><h2 id="site-search-title">${search_label}</h2><button type="button" data-search-close aria-label="${search_close_label}">×</button></div>
+  <form class="site-search" role="search" data-site-search><label class="site-sr-only" for="site-search-dialog-input">${search_label}</label><input id="site-search-dialog-input" name="q" type="search" placeholder="${search_placeholder}" autocomplete="off"><button type="submit" aria-label="${search_label}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></form>
+  <p class="site-search-status" role="status" aria-live="polite"></p>
+  <ul class="site-search-results"></ul>
+</dialog>

@@ -1,0 +1,12 @@
+{
+  "name": "demeter",
+  "version": "0.2.2",
+  "description": "Create multilingual Markdown blogs and designed articles with reusable themes, reading tools, search, RSS, sitemap and minified static builds.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Demeter",
+    "shortDescription": "Multilingual blogs, reusable themes and compact static builds",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

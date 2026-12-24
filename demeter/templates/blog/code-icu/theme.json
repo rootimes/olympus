@@ -1,0 +1,26 @@
+{
+  "name": "code-icu",
+  "version": "1.0.0",
+  "description": "炭黑與芥末黃的多語言技術筆記網站，附搜尋與得墨忒耳閱讀工具。",
+  "defaults": {
+    "title": "Code ICU",
+    "copyright": "Code ICU",
+    "assistant_name": {
+      "zh-TW": "得墨忒耳",
+      "en-US": "Demeter"
+    },
+    "default_language": "zh-TW",
+    "languages": {
+      "zh-TW": "繁體中文",
+      "en-US": "English"
+    },
+    "description": {
+      "zh-TW": "關於軟體開發、系統設計與持續學習的筆記。",
+      "en-US": "Notes on software development, system design, and continuous learning."
+    },
+    "about_detail": {
+      "zh-TW": "整理實作經驗，也記錄每一次思考與練習。",
+      "en-US": "Practical experience, reflections, and everyday practice."
+    }
+  }
+}

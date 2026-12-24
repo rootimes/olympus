@@ -1,0 +1,4 @@
+markdown-it-py==4.0.0
+mdurl==0.1.2
+minify-html==0.18.1
+PyYAML==6.0.3

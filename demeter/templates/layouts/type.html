@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>${title}</title>
+${alternate_links}
+<style>
+${style}
+body { max-width: 80rem; }
+.type-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: .5rem 0 1.9rem; }
+.type-header h1 { margin: .4rem 0 0; font-size: clamp(2rem, 4vw, 2.7rem); }
+.type-eyebrow { margin: 0; color: var(--accent); font-size: .7rem; letter-spacing: .2em; }
+.type-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.type-metric { background: var(--surface); border: 1px solid var(--border); border-radius: .85rem; padding: 1.3rem 1.5rem; position: relative; }
+.type-metric::before { content: ""; display: block; width: 1.3rem; height: 3px; border-radius: 3px; background: #d4a017; margin-bottom: .9rem; }
+.type-metric span { display: block; color: var(--muted); font-size: .78rem; }
+.type-metric strong { display: block; margin-top: .15rem; font-size: 2.45rem; font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.type-note { color: var(--muted); font-size: .75rem; margin: .9rem 0 1.7rem; }
+.type-chart { margin: 1.1rem 0; padding: 1.35rem 1.5rem .8rem; border: 1px solid var(--border); border-radius: .85rem; background: #222222; }
+.type-chart figcaption { color: #e5e5e5; font-size: .85rem; font-weight: 600; display: flex; align-items: center; gap: .6rem; }
+.type-chart figcaption::before { content: ""; width: .45rem; height: .45rem; background: #d4a017; border-radius: 50%; }
+.type-range { margin-left: auto; color: var(--muted); font-size: .75rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.type-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.type-chart text { fill: #d0c9bb; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.type-chart .grid { stroke: #3b3831; stroke-dasharray: 4 5; }
+.type-chart .trend { stroke: #d4a017; stroke-width: 1.8; stroke-linecap: round; }
+.type-chart circle { fill: #d4a017; fill-opacity: .8; }
+.type-chart + .type-chart .trend { stroke: #ffbf00; }
+.type-chart + .type-chart circle { fill: #ffbf00; }
+.type-chart + .type-chart figcaption::before { background: #ffbf00; }
+.type-records { margin-top: 2.5rem; border: 1px solid var(--border); border-radius: .85rem; background: #222222; padding: .35rem 1rem 1rem; overflow-x: auto; }
+.type-records::before { content: "RECORDS"; display: block; color: var(--muted); letter-spacing: .16em; font-size: .7rem; padding: 1rem .5rem; }
+.type-records table { display: table; width: 100%; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .type-chart text { font-size: 22px; } }
+@media (max-width: 600px) { .type-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; } .type-metric { padding: 1rem; } .type-metric strong { font-size: 1.9rem; } .type-chart { padding: 1rem .5rem .5rem; } .type-chart text { font-size: 32px; } .type-records { padding: .25rem .4rem; } }
+</style>
+${site_assets}
+</head>
+<body data-layout="type">
+<header class="site-header type-site-header"><nav aria-label="Navigation">${navigation}</nav></header>
+<main><article>
+<header class="type-header"><div><p class="type-eyebrow">TYPING / STATISTICS</p><h1>${title}</h1></div></header>
+${statistics}
+<section class="type-records">
+${body}
+</section>
+</article></main>
+<footer class="site-footer type-footer">${site_footer}</footer>
+${site_ui}
+</body>
+</html>
