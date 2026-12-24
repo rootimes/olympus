@@ -1,0 +1,156 @@
+{
+  "name": "olympus",
+  "interface": { "displayName": "Olympus" },
+  "plugins": [
+    {
+      "name": "athena",
+      "source": { "source": "local", "path": "./athena/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "aglaia",
+      "source": { "source": "local", "path": "./aglaia/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "aphrodite",
+      "source": { "source": "local", "path": "./aphrodite/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "apollo",
+      "source": { "source": "local", "path": "./apollo/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "ares",
+      "source": { "source": "local", "path": "./ares/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "argus",
+      "source": { "source": "local", "path": "./argus/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "artemis",
+      "source": { "source": "local", "path": "./artemis/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "calliope",
+      "source": { "source": "local", "path": "./calliope/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "clio",
+      "source": { "source": "local", "path": "./clio/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "demeter",
+      "source": { "source": "local", "path": "./demeter/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "dionysus",
+      "source": { "source": "local", "path": "./dionysus/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "hephaestus",
+      "source": { "source": "local", "path": "./hephaestus/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "hera",
+      "source": { "source": "local", "path": "./hera/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "hermes",
+      "source": { "source": "local", "path": "./hermes/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "hestia",
+      "source": { "source": "local", "path": "./hestia/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "iris",
+      "source": { "source": "local", "path": "./iris/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "nike",
+      "source": { "source": "local", "path": "./nike/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "orion",
+      "source": { "source": "local", "path": "./orion/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "phobos",
+      "source": { "source": "local", "path": "./phobos/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "poseidon",
+      "source": { "source": "local", "path": "./poseidon/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "pythia",
+      "source": { "source": "local", "path": "./pythia/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "silenus",
+      "source": { "source": "local", "path": "./silenus/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "talos",
+      "source": { "source": "local", "path": "./talos/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "triton",
+      "source": { "source": "local", "path": "./triton/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "zeus",
+      "source": { "source": "local", "path": "./zeus/.build" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
