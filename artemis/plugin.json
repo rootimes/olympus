@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "artemis",
+  "version": "0.1.0",
+  "description": "Set selection criteria, find and evaluate examples in projects or articles and extract techniques worth adapting."
+}

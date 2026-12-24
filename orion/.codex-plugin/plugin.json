@@ -1,0 +1,12 @@
+{
+  "name": "orion",
+  "version": "0.1.0",
+  "description": "Collect candidate code and article examples with source locations within the requested scope.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Orion",
+    "shortDescription": "Code and article examples with sources",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

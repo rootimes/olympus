@@ -1,0 +1,12 @@
+{
+  "name": "artemis",
+  "version": "0.1.0",
+  "description": "Set selection criteria, find and evaluate examples in projects or articles and extract techniques worth adapting.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Artemis",
+    "shortDescription": "Find and evaluate useful techniques in code and articles",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
