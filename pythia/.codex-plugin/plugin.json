@@ -1,0 +1,12 @@
+{
+  "name": "pythia",
+  "version": "0.1.0",
+  "description": "Trace stories and requirements to decisions, versions and acceptance evidence, highlighting gaps and unresolved conflicts.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Pythia",
+    "shortDescription": "Requirement evidence and source tracing",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

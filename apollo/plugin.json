@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apollo",
+  "version": "0.1.0",
+  "description": "Collect and clarify user stories, define measurable requirements and acceptance scenarios, and assess the impact of requirement changes."
+}

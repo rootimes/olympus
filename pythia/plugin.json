@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pythia",
+  "version": "0.1.0",
+  "description": "Trace stories and requirements to decisions, versions and acceptance evidence, highlighting gaps and unresolved conflicts."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "apollo",
+  "version": "0.1.0",
+  "description": "Collect and clarify user stories, define measurable requirements and acceptance scenarios, and assess the impact of requirement changes.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Apollo",
+    "shortDescription": "User stories, requirement changes and acceptance scenarios",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
