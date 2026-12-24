@@ -1,0 +1,26 @@
+# 依專案調整情境名稱與分頁。tabs 依顯示順序排列，使用者可以直接指揮每個分頁的角色。
+# 同時選用多個情境時，重複的分頁保留第一次出現的位置。
+
+[scenarios.planning]
+description = "整理故事與驗收條件、開立工單或安排流程"
+tabs = ["athena", "apollo"]
+
+[scenarios.feature]
+description = "開發包含介面、程式邏輯與測試的完整功能"
+tabs = ["aphrodite", "hephaestus", "hera"]
+
+[scenarios.bugfix]
+description = "追查程式缺陷、修正並補回歸測試"
+tabs = ["hephaestus", "hera"]
+
+[scenarios.review]
+description = "獨立審查程式變更"
+tabs = ["hephaestus"]
+
+[scenarios.docs]
+description = "整理專案技術文件或 Wiki"
+tabs = ["zeus"]
+
+[scenarios.deployment]
+description = "處理 CI/CD、基礎設施或部署工作"
+tabs = ["poseidon"]

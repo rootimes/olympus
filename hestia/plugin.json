@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hestia",
+  "version": "0.1.0",
+  "description": "Control Olympus workspaces in Herdr. Read project scenarios, prepare role tabs and manage explicitly assigned agent sessions."
+}

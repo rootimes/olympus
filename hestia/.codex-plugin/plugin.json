@@ -1,0 +1,12 @@
+{
+  "name": "hestia",
+  "version": "0.1.0",
+  "description": "Control Olympus workspaces in Herdr. Read project scenarios, prepare role tabs and manage explicitly assigned agent sessions.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hestia",
+    "shortDescription": "Herdr workspaces, tab layouts and session control",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
