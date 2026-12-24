@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "triton",
+  "version": "0.1.0",
+  "description": "Check service health, implement scoped pipeline and infrastructure changes, deploy authorized application or website releases and verify isolated backup restores."
+}

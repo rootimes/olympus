@@ -1,0 +1,12 @@
+{
+  "name": "poseidon",
+  "version": "0.1.0",
+  "description": "Own CI/CD, application and website deployments, live verification and infrastructure. Plan observability, capacity, costs and disaster recovery. Manage incidents and draft system maintenance notices.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Poseidon",
+    "shortDescription": "CI/CD, deployments, reliability and maintenance notices",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

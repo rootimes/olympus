@@ -1,0 +1,12 @@
+{
+  "name": "triton",
+  "version": "0.1.0",
+  "description": "Check service health, implement scoped pipeline and infrastructure changes, deploy authorized application or website releases and verify isolated backup restores.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Triton",
+    "shortDescription": "Scoped infrastructure, deployments and restore checks",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
