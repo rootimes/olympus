@@ -1,0 +1,12 @@
+{
+  "name": "calliope",
+  "version": "0.1.0",
+  "description": "Write technical documentation, Wiki pages and handover guides for Zeus and verify them against specific software versions.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Calliope",
+    "shortDescription": "Technical writing, knowledge transfer and version checks",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "clio",
+  "version": "0.1.0",
+  "description": "Prepare meeting minutes, architecture decision records and change histories with dates and sources.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Clio",
+    "shortDescription": "Meeting minutes, ADRs and version histories",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

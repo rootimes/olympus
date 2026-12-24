@@ -1,0 +1,12 @@
+{
+  "name": "zeus",
+  "version": "0.1.0",
+  "description": "Own project technical documentation, Wiki and decision records. Verify rules and exceptions and review engineering ethics. Leave tickets to Athena.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Zeus",
+    "shortDescription": "Technical documentation, rules and engineering ethics",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

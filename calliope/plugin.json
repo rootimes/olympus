@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "calliope",
+  "version": "0.1.0",
+  "description": "Write technical documentation, Wiki pages and handover guides for Zeus and verify them against specific software versions."
+}
