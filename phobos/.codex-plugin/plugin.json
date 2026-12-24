@@ -1,0 +1,12 @@
+{
+  "name": "phobos",
+  "version": "0.1.0",
+  "description": "Compare defensive checklists with supplied configurations, reports or existing local test evidence and report discrepancies.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Phobos",
+    "shortDescription": "Defensive checklist comparison using existing evidence",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

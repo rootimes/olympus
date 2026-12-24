@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ares",
+  "version": "0.1.0",
+  "description": "Design data protection and access controls, assess reported risks and review application and supply chain safeguards using existing evidence."
+}
