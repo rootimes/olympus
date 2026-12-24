@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "iris",
+  "version": "0.1.0",
+  "description": "Format and preview approved posts, send to explicitly authorized Instagram, Discord and Threads destinations, and report delivery."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "hermes",
+  "version": "0.1.0",
+  "description": "Manage public relations, crisis responses, brand messaging, community feedback, marketing strategy and copy. Preview and deliver authorized social posts.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hermes",
+    "shortDescription": "Public relations, marketing and social communication",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}
