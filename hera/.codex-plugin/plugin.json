@@ -1,0 +1,12 @@
+{
+  "name": "hera",
+  "version": "0.1.0",
+  "description": "Plan coverage, explore workflows, write and run tests, and assess functional and performance regressions.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hera",
+    "shortDescription": "Test design, exploratory testing and regression assessment",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

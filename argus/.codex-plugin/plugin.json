@@ -1,0 +1,12 @@
+{
+  "name": "argus",
+  "version": "0.1.0",
+  "description": "Write and run tests, isolate intermittent failures and collect bounded local benchmark results.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Argus",
+    "shortDescription": "Test execution, flaky test diagnosis and local benchmarks",
+    "developerName": "Olympus",
+    "category": "Productivity"
+  }
+}

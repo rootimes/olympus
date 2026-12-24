@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hera",
+  "version": "0.1.0",
+  "description": "Plan coverage, explore workflows, write and run tests, and assess functional and performance regressions."
+}
