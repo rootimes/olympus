@@ -53,7 +53,7 @@
 | 13 安全 | `ares` | 客戶匯出含個資，怎麼界定權限並核對保護措施？ | 有資料生命週期、授權矩陣、現有證據差距與改善判準。依提供的資料檢查供應鏈與防護。 | [資料與權限](../ares/skills/actions/design-data-protection/SKILL.md) [核對清單](../phobos/skills/actions/check-controls/SKILL.md) [判讀風險](../ares/skills/actions/review-application-security/SKILL.md) |
 | 14 專業實務 | `athena` | 幫新人接手，處理團隊對重構範圍的分歧。 | 列出共同目標、分歧、可比較的證據、練習與下一位決策者。 | [交接、回饋與指導](../athena/skills/actions/plan-delivery/SKILL.md) |
 | 14 專業實務 | `zeus` | 例外是否仍然有效？對不同使用者有何影響？ | 能追到決議、範圍、效期與待核准項目。列出專業責任與尚需確認的問題。 | [共用原則與工程倫理](../zeus/skills/actions/define-rules/SKILL.md) |
-| 14 專業實務 | `zeus` | 更新公開 API 手冊、Wiki 和架構決策紀錄。 | 讀者能按特定版本操作，分清現行指引與歷史原因，有可核對的來源。 | [文件治理](../zeus/skills/actions/govern-wiki/SKILL.md) [技術文件與 Wiki](../calliope/skills/actions/write-technical-docs/SKILL.md) [決策沿革](../clio/skills/actions/record-history/SKILL.md) [核對版本](../calliope/skills/actions/verify-technical-docs/SKILL.md) |
+| 14 專業實務 | `zeus` | 更新公開 API 手冊、Wiki 和架構決策紀錄。 | 讀者能按特定版本操作，分清現行指引與歷史原因，有可核對的來源。 | [文件治理](../zeus/skills/flows/govern-wiki/SKILL.md) [技術文件與 Wiki](../calliope/skills/actions/write-technical-docs/SKILL.md) [決策沿革](../clio/skills/actions/record-history/SKILL.md) [核對版本](../calliope/skills/actions/verify-technical-docs/SKILL.md) |
 | 14 專業實務 | `artemis` | 從舊專案與文章找能借鏡的做法。 | 附出處、版本、適用條件、署名、反例與移植成本。領域主神決定是否採用。 | [找案例](../orion/skills/actions/collect-examples/SKILL.md) [評選程式與文章做法](../artemis/skills/actions/hunt-practices/SKILL.md) |
 | 15 工程經濟 | `athena` | 自建、採購或保留舊系統，一年成本差多少？ | 在同一期間與工作量下比較導入、維護、移轉和退出成本，指出會改變選擇的假設。 | [成本與取捨](../athena/skills/actions/plan-delivery/SKILL.md) |
 

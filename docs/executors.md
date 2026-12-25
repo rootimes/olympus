@@ -39,4 +39,4 @@ codex --profile argus
 
 執行角色的命名借用神話意象，例如[歷史繆思 Clio 與史詩繆思 Calliope](https://www.clevelandart.org/print/art/2003.6)。表中的配對代表專案分工。無論使用哪個角色，實際發布、推送或變更線上環境都需符合使用者的授權。
 
-例如團隊決議搜尋要忽略大小寫。Clio 記下何時、為何採納，並保留尚未決定的重音符號處理方式。Zeus [維護共用原則](../zeus/skills/actions/define-rules/SKILL.md)並[檢查 Wiki](../zeus/skills/actions/govern-wiki/SKILL.md) 哪些頁面過時。Calliope 示範如何用 `python` 找到《Python 入門》。操作方式已確認時，Zeus 也能直接更新教學。
+例如團隊決議搜尋要忽略大小寫。Clio 記下何時、為何採納，並保留尚未決定的重音符號處理方式。Zeus [維護共用原則](../zeus/skills/actions/define-rules/SKILL.md)並[檢查 Wiki](../zeus/skills/flows/govern-wiki/SKILL.md) 哪些頁面過時。Calliope 示範如何用 `python` 找到《Python 入門》。操作方式已確認時，Zeus 也能直接更新教學。
