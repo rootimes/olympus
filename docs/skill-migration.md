@@ -2,6 +2,20 @@
 
 若有腳本或指令直接引用舊技能，請依下表更新。一般使用時仍可用主神名稱啟動，直接描述要交付的那一項。分析、預覽與檢查請求保持原有的唯讀範圍。
 
+## 名稱不變的分類調整
+
+下列技能需要依前一階段的結果判斷能否繼續，原始碼目錄由 `skills/actions/` 移到 `skills/flows/`。使用安裝後的技能名稱或 `skills/<名稱>/` 路徑時無須修改。
+
+| 技能 | 何時繼續或停止 |
+| --- | --- |
+| [`athena:integrate-changes`](../athena/skills/flows/integrate-changes/SKILL.md) | 先查範圍與差異，通過檢查後按授權提交、推送並核對遠端。 |
+| [`zeus:govern-wiki`](../zeus/skills/flows/govern-wiki/SKILL.md) | 依決議與版本判斷適用頁面，完成整理後核對內容和連結。 |
+| [`hermes:plan-publication`](../hermes/skills/flows/plan-publication/SKILL.md) | 依清單核對預覽與發送授權，有送出才查驗送達結果。 |
+
+Demeter 保留原有七個技能和命令列入口。共用渲染、打包及整站建置程式集中到 [scripts/demeter_core](../demeter/scripts/demeter_core/)，各動作按要求交付單項成果。
+
+## 舊名稱對照
+
 | 使用的主神 | 舊技能名稱 | 現行技能 | 可單獨請求的工作 |
 | --- | --- | --- | --- |
 | `athena` | `improve-teamwork` | [`plan-delivery`](../athena/skills/actions/plan-delivery/SKILL.md) | 交接、回顧、帶新人與改善提案 |

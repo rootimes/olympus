@@ -8,6 +8,8 @@ Olympus 提供 **12 個主神 profile**，包括專門建立與維護部落格�
 
 想知道一件工程工作該交給誰，可以查[軟體工程技能與驗收範例](docs/engineering-skills.md)。
 
+所有角色遵循[六項設計原則](principle/README.md#六項設計原則)。Profile 選擇技能，Action 交付可獨立驗收的成果，Flow 串接有依賴與判斷條件的階段。Script 執行可重複的操作，Reference 提供判斷依據，Template 提供產出格式。
+
 ## 十二神的寓意與分工
 
 先想你希望拿到什麼成果。每個 profile 都能分析自己的領域，只有想找出**值得借鏡的做法**時才找 Artemis。
