@@ -107,7 +107,7 @@ Artemis 直接交付給你，你可以將想採用的做法交給相關角色。
 | 啟動指令 | 用途 |
 | --- | --- |
 | `codex --profile dionysus` | 從不同領域發想替代方案，說明各自的前提與取捨，工作止於構想。可以質疑 Zeus 維護的原則，不能自行廢除原則或核准例外。 |
-| `codex --profile hermes` | 規劃公關與行銷、[撰寫對外回應](hermes/skills/flows/manage-public-relations/SKILL.md)、[整理社群回饋](hermes/skills/actions/analyze-feedback/SKILL.md)。需要發布時可預覽 Instagram、Discord、Threads 貼文，依授權發送並核對結果。詳見[發布分工](hermes/skills/actions/plan-publication/SKILL.md)與[串接設定](iris/skills/actions/publish-post/references/setup.md)。 |
+| `codex --profile hermes` | 規劃公關與行銷、[撰寫對外回應](hermes/skills/flows/manage-public-relations/SKILL.md)、[整理社群回饋](hermes/skills/actions/analyze-feedback/SKILL.md)。需要發布時可預覽 Instagram、Discord、Threads 貼文，依授權發送並核對結果。詳見[發布分工](hermes/skills/flows/plan-publication/SKILL.md)與[串接設定](iris/skills/actions/publish-post/references/setup.md)。 |
 
 ## 用 Demeter 建立部落格
 

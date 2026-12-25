@@ -8,15 +8,7 @@
 | Discord | `DISCORD_WEBHOOK_URL` | 使用目標文字頻道建立的 Incoming Webhook。 |
 | Threads | `THREADS_USER_ID`、`THREADS_ACCESS_TOKEN` | 透過 Meta 應用程式取得 `threads_basic` 與 `threads_content_publish`。 |
 
-以 UTF-8 儲存 `post.json`，只保留要發送的平台。Instagram 需要公開 HTTPS JPEG，Threads 和 Discord 可發純文字或附一張公開 HTTPS 圖片。依平台檢查文案長度及必要欄位。
-
-```json
-{
-  "instagram": {"text": "新品上架", "image_url": "https://example.org/cover.jpg"},
-  "discord": {"text": "新品上架，歡迎到頻道留言。"},
-  "threads": {"text": "新品上架！"}
-}
-```
+將[貼文範本](../templates/post.json)以 UTF-8 另存為 `post.json`，刪除未指定的平台，換成已確認的原文與素材。Instagram 需要公開 HTTPS JPEG，Threads 和 Discord 可發純文字或附一張公開 HTTPS 圖片。依平台檢查文案長度及必要欄位。範例稿件與網址僅供本機預覽。
 
 以下指令從 Olympus 根目錄執行。使用已安裝的技能時，將腳本路徑換成該技能目錄內的 `scripts/publish.py`。預設只做本機預覽並檢查變數格式，不會發送請求，也無法驗證帳號、媒體可讀性或發布權限。
 

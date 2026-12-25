@@ -75,6 +75,6 @@
 | 突破假設 | `dionysus` | 如果不要求先註冊，還有哪些接觸產品的方式？ | 比較不同前提、受益者、代價與限制，停在構想與建議。 | [重新思考](../dionysus/skills/flows/explore-alternatives/SKILL.md) [提出選項](../silenus/skills/actions/generate-variants/SKILL.md) |
 | 公關與回饋 | `hermes` | 將外界疑慮分組並草擬回應。 | 有引據、樣本限制和可公開的說法。維護通知原文及修訂仍由 Poseidon 負責。 | [整理回饋](../hermes/skills/actions/analyze-feedback/SKILL.md) [公關回應](../hermes/skills/flows/manage-public-relations/SKILL.md) |
 | 行銷傳播 | `hermes` | 為既有產品規劃推廣，如何判斷成效？ | 對齊受眾、定位、目標、渠道與可量測結果。只要企劃時不發送。 | [定位、活動企劃與成效判讀](../hermes/skills/flows/market-product/SKILL.md) [行銷文案](../hermes/skills/actions/draft-marketing-copy/SKILL.md) |
-| 社群發送 | `hermes` | 先預覽指定頻道的公告。 | 保留確認版本，預覽不發送。另有明確版本和目的地授權才發送並查證。 | [發布規劃與結果核對](../hermes/skills/actions/plan-publication/SKILL.md) [預覽與授權發送](../iris/skills/actions/publish-post/SKILL.md) |
+| 社群發送 | `hermes` | 先預覽指定頻道的公告。 | 保留確認版本，預覽不發送。另有明確版本和目的地授權才發送並查證。 | [發布規劃與結果核對](../hermes/skills/flows/plan-publication/SKILL.md) [預覽與授權發送](../iris/skills/actions/publish-post/SKILL.md) |
 
 [回到十二神分工](../README.md#十二神的寓意與分工) · [查看執行角色權限](executors.md)
