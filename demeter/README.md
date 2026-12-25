@@ -2,15 +2,21 @@
 
 Demeter 負責建立和維護部落格、整理文章，並在本機建置與驗證靜態網站。啟動 `codex --profile demeter` 後，可以直接交代建站或修訂內容的需求。需要部署時，將驗證過的 `static/` 交給 [Poseidon](../poseidon/README.md)，由他依使用者授權部署並核對線上版本。
 
-| 輸入／需求 | 處理方式 | 預設成果 |
-| --- | --- | --- |
-| 新建部落格並放入首篇文章 | [建立網站](skills/actions/create-blog/SKILL.md)，將文章放入對應語系，再[建置整站](skills/actions/build-blog/SKILL.md) | 獨立的雙語 Markdown 專案與壓縮後的 `static/` |
-| 完整 Markdown，保留原文轉格式 | [渲染 Markdown](skills/actions/render-markdown/SKILL.md)，套用閱讀版型並複製本地圖片與附件 | `html/index.html` |
-| 整理筆記、文字、Markdown、PDF、CSV 或 JSON | [查證來源](skills/actions/research-topic/SKILL.md)，再[撰寫文章](skills/actions/draft-article/SKILL.md) | `html/index.html` |
+## 依交付成果選擇技能
 
-[單篇文章流程](skills/flows/generate-article/SKILL.md) 依素材選擇處理方式。需要固定閱讀外觀時，可將整理後的文章存為 `resource/article.md`，再用 `render-markdown` 轉成 HTML。預設會接著[壓縮打包](skills/actions/compile-article/SKILL.md)，交付 `static/`。只需要可編輯的 HTML 時可略過打包。
+| 類型 | 需求 | 技能 | 驗收成果 |
+| --- | --- | --- | --- |
+| Flow | 從素材完成一篇獨立文章或部落格文章 | [generate-article](skills/flows/generate-article/SKILL.md) | 依素材決定是否查證、撰稿與套版，核對指定成品的內容、來源與版面 |
+| Action | 查證筆記、PDF 或資料中的主張 | [research-topic](skills/actions/research-topic/SKILL.md) | 附來源與待確認事項的研究筆記 |
+| Action | 依現有素材撰寫或修訂草稿 | [draft-article](skills/actions/draft-article/SKILL.md) | 可編輯的 Markdown 或自訂 HTML 草稿 |
+| Action | 保留完稿原文，將 Markdown 套版 | [render-markdown](skills/actions/render-markdown/SKILL.md) | 單篇 `html/index.html` 和本機附件 |
+| Action | 壓縮打包現有的單篇 HTML | [compile-article](skills/actions/compile-article/SKILL.md) | 保留既有版面的單篇 `static/` |
+| Action | 建立新的部落格專案 | [create-blog](skills/actions/create-blog/SKILL.md) | 專案設定、各語系首頁、內容目錄與主題資源 |
+| Action | 從現有部落格原稿重建整站 | [build-blog](skills/actions/build-blog/SKILL.md) | 整站 `html/`、`static/` 與建置報告，含搜尋與 RSS 檢查 |
 
-資料分成三層：
+只要求一項成果時，完成該項驗收就停止。整站建置和單篇轉檔、打包共用 [Python 程式](scripts/demeter_core/)，無須為每篇文章分別呼叫技能。
+
+## 單篇文章的目錄
 
 ```text
 resource/  原始 MD、PDF 與來源資料
@@ -19,8 +25,6 @@ html/      可編輯的 HTML 與本地資源
     ↓ 建置與壓縮
 static/    可部署的靜態產物
 ```
-
-## 單篇文章的目錄
 
 | 目錄 | 責任 | 更新方式 |
 | --- | --- | --- |
@@ -112,10 +116,8 @@ skills/
         └── scripts/compile_article.py
 ```
 
-`render-markdown` 保留原文轉格式；`research-topic` 蒐集與查證資料；
-`draft-article` 整理內容並設計工作 HTML；`compile-article` 建置壓縮部署目錄；
-`generate-article` 串接與選擇流程。
-`create-blog`／`build-blog` 處理完整網站，不以單篇文章渲染取代首頁、搜尋與訂閱建置。
+每個 Action 可單獨執行。舊有的命令列路徑維持不變，單篇文章和整站共用 [Python 建置程式](scripts/demeter_core/)。[內容與收錄規則](references/blog-content.md)說明語系、草稿及索引判準。[專案說明範本](skills/actions/create-blog/templates/project-readme.md)和[頁面版型](templates/layouts/README.md)分開維護。
+
 安裝腳本把分類目錄打包為 `.build/skills/<skill-name>/` 的平面結構，供 Codex
 探索。metadata 保留 flow/action 分類，`.build/` 不需提交到 Git。
 
