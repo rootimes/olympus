@@ -33,7 +33,7 @@
 | 06 維運 | `poseidon` | 如何確定備份可以還原？ | 有復原目標、資料一致性判準和演練範圍。實際還原須有授權，結果含耗時與資料落差。 | [復原計畫](../poseidon/skills/actions/plan-recovery/SKILL.md) [隔離還原](../triton/skills/actions/verify-restore/SKILL.md) |
 | 07 維護 | `hephaestus` | 為什麼取消後還會扣款？先釐清原因再修。 | 追到第一個偏離預期的程式位置，有可反駁的推論、重現條件與修後結果。 | [程式分析與除錯](../hephaestus/skills/actions/analyze-source-code/SKILL.md) [修復](../talos/skills/actions/implement-change/SKILL.md) |
 | 07 維護 | `hephaestus` | 升級套件並遷移舊資料，先在本機驗證。 | 列出依賴版本與相容性，檢查重跑、資料筆數與回復條件。線上變更由 Poseidon 處理。 | [依賴升級與資料遷移](../talos/skills/actions/implement-change/SKILL.md) |
-| 08 組態管理 | `athena` | 有 commit 了嗎？這些檔案在哪個版本？ | 分清未追蹤、未暫存、已暫存、提交和遠端狀態。只查詢時保持工作區原狀。 | [Git、衝突與合併](../athena/skills/actions/integrate-changes/SKILL.md) |
+| 08 組態管理 | `athena` | 有 commit 了嗎？這些檔案在哪個版本？ | 分清未追蹤、未暫存、已暫存、提交和遠端狀態。只查詢時保持工作區原狀。 | [Git、衝突與合併](../athena/skills/flows/integrate-changes/SKILL.md) |
 | 08 組態管理 | `poseidon` | 對照測試與正式環境的基礎設施設定。 | 指出漂移、影響範圍和回復方式。只要差異時不套用變更。 | [規劃環境](../poseidon/skills/actions/plan-iac/SKILL.md) [依計畫實作](../triton/skills/actions/execute-iac/SKILL.md) |
 | 08 組態管理 | `poseidon` | 更新 CI/CD 讓已驗證的同一份產物分批發布。 | 串起提交、產物與環境，列出停止與回滾條件。只改流程時停在本機驗證。 | [調整流程](../triton/skills/actions/configure-pipeline/SKILL.md) [發布策略](../poseidon/skills/flows/manage-deployment/SKILL.md) [依授權部署](../triton/skills/actions/deploy-release/SKILL.md) |
 

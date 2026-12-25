@@ -4,7 +4,7 @@ Use `codex --profile athena` for tickets and workflow planning. Ask for a ticket
 
 See the [engineering skills guide](../docs/engineering-skills.md) for example requests.
 Use [delivery planning](skills/actions/plan-delivery/SKILL.md) for estimates and tradeoffs,
-[Git integration](skills/actions/integrate-changes/SKILL.md) for a diff, commit or pull request,
+[Git integration](skills/flows/integrate-changes/SKILL.md) for a diff, commit or pull request,
 and [the teamwork guide](references/teamwork.md) for handoffs, mentoring and retrospectives.
 All three work without a board connection.
 
@@ -133,11 +133,11 @@ The [Olympus conventions](../principle/README.md) apply to all roles. Choose a s
 | Type | Skill | Request |
 | --- | --- | --- |
 | Flow | [deliver-change](skills/flows/deliver-change/SKILL.md) | Plan a fix, tests, dependencies and independent review. |
+| Flow | [integrate-changes](skills/flows/integrate-changes/SKILL.md) | Check the diff, commit the verified fix and confirm the remote branch after a requested push. |
 | Flow | [work-items](skills/flows/work-items/SKILL.md) | Find, create or update specified Plane work items. |
 | Action | [create-dev-ticket](skills/actions/create-dev-ticket/SKILL.md) | Draft an API ticket without opening the board. |
 | Action | [assign-task](skills/actions/assign-task/SKILL.md) | Change the assignee of an existing Plane work item. |
 | Action | [plan-delivery](skills/actions/plan-delivery/SKILL.md) | Estimate a change or suggest one improvement after a retrospective. |
-| Action | [integrate-changes](skills/actions/integrate-changes/SKILL.md) | Check whether a particular fix was committed. |
 
 The board and assignment skills share the [Plane API notes](references/plane-api-v1.md).
 The installer flattens skill folders in `.build/skills/`, adjusts relative links
