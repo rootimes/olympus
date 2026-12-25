@@ -89,6 +89,7 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(manifest[key], plugin[key])
                 config = tomllib.loads((ROOT / name / "profile.toml").read_text(encoding="utf-8"))
                 self.assertTrue(config["plugins"][f"{name}@olympus"]["enabled"])
+                self.assertTrue(config["developer_instructions"].startswith(f"You are {name.title()}"))
                 catalog = {f"{owner}:{p.parent.name}" for owner in scope(name) for p in skills[owner]}
                 for path in entries:
                     text = path.read_text(encoding="utf-8")
@@ -101,6 +102,29 @@ class CatalogTests(unittest.TestCase):
                     self.assertLessEqual(references, catalog)
                 references = set(re.findall(r"\b\w+:[\w-]+", config["developer_instructions"]))
                 self.assertLessEqual(references, catalog)
+                self.assertLessEqual({f"{name}:{path.parent.name}" for path in entries}, references)
+
+    def test_flow_decisions_and_skill_acceptance(self):
+        for path in ROOT.glob("*/skills/**/SKILL.md"):
+            with self.subTest(skill=path.relative_to(ROOT)):
+                text = path.read_text(encoding="utf-8")
+                # A named section needs actual content before the next heading.
+                sections = re.split(r"^## (.+)$", text, flags=re.MULTILINE)
+                headings = sections[1::2]
+                body = dict(zip(headings, sections[2::2]))
+                self.assertEqual(headings.count("交付與驗收"), 1)
+                self.assertTrue(body["交付與驗收"].strip())
+                flow = path.parent.parent.name == "flows"
+                self.assertEqual(headings.count("階段與判斷"), int(flow))
+                if flow:
+                    self.assertLess(headings.index("階段與判斷"), headings.index("交付與驗收"))
+                    self.assertTrue(body["階段與判斷"].strip())
+
+    def test_shared_guides_use_current_paths(self):
+        for page in (ROOT / "README.md", ROOT / "principle/README.md", *ROOT.glob("docs/*.md")):
+            for target in links(page):
+                with self.subTest(guide=page.name, target=target):
+                    self.assertTrue(target.is_relative_to(ROOT) and target.exists())
 
     def test_role_guides_and_resources(self):
         for name in PROFILES:
@@ -335,6 +359,7 @@ class TeamInstallTests(unittest.TestCase):
         for path in (".mcp.json", "mcp.json", "scripts/plane_mcp.py", "references/plane-api-v1.md"):
             self.assertTrue((athena / path).is_file(), path)
         self.assertFalse((athena / "athena.config.toml").exists())
+        self.assertFalse((athena / "scripts/install_plugin.py").exists())
         workflow = athena / "skills/deliver-change/SKILL.md"
         hestia, = (cache / "hestia").iterdir()
         tabs = hestia / "skills/olympus-herdr-tab/SKILL.md"
@@ -344,6 +369,8 @@ class TeamInstallTests(unittest.TestCase):
         self.assertEqual(self.skill_names("demeter"), source_skills("demeter"))
         self.assertNotIn("demeter", self.visible_skills("athena"))
         demeter, = (cache / "demeter").iterdir()
+        self.assertFalse((demeter / "scripts/setup.py").exists())
+        self.assertTrue((demeter / "scripts/demeter_core/renderer.py").is_file())
         project = self.home.parent / "example blog"
         subprocess.run(
             [sys.executable, str(demeter / "skills/create-blog/scripts/create_blog.py"),
@@ -353,6 +380,18 @@ class TeamInstallTests(unittest.TestCase):
         for lang in ("zh-TW", "en-US"):
             self.assertTrue((project / "static" / lang / "index.html").is_file())
             self.assertTrue((project / "static" / lang / "rss.xml").is_file())
+        self.assertIn("Code ICU", (project / "README.md").read_text(encoding="utf-8"))
+        self.assertFalse((project / "static/.env").exists())
+        # The standalone actions also work with the flattened plugin and no blog project.
+        article = self.home.parent / "article"
+        article.mkdir()
+        (article / "source.md").write_text("# Example\n\nSample body.\n", encoding="utf-8")
+        for action, source, output in (("render-markdown", "source.md", "html"),
+                                       ("compile-article", "html", "static")):
+            entry = demeter / "skills" / action / "scripts" / (action.replace("-", "_") + ".py")
+            subprocess.run([sys.executable, str(entry), source, "--output", output], cwd=article,
+                           env=dict(os.environ, CODEX_HOME=str(self.home)), check=True, capture_output=True)
+            self.assertIn("Sample body.", (article / output / "index.html").read_text(encoding="utf-8"))
         self.assertNotIn("hestia", self.visible_skills("athena"))
         self.assertEqual(self.visible_skills("hephaestus"), {"hephaestus", "talos"})
         self.assertIn(hestia / "scripts/herdr_tabs.py", links(tabs))
