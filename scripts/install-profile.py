@@ -56,7 +56,12 @@ def packaged_path(path):
 def copy_resources(profile, source, staging):
     """Keep Markdown links valid when skills move up one directory."""
     target = staging / packaged_path(source.relative_to(profile).as_posix())
-    ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
+    omitted = ["__pycache__", "*.pyc"]
+    # Compatibility installers depend on the source checkout, not the installed plugin.
+    installers = {"athena": "install_plugin.py", "demeter": "setup.py"}
+    if source == profile / "scripts" and profile.name in installers:
+        omitted.append(installers[profile.name])
+    ignore = shutil.ignore_patterns(*omitted)
     shutil.copytree(source, target, ignore=ignore)
     for page in target.rglob("*.md"):
         original = (source / page.relative_to(target)).parent.relative_to(profile)
@@ -96,9 +101,6 @@ def build(profile):
             if (profile / file).is_file():
                 shutil.copy2(profile / file, staging / file)
         for folder in ("references", "templates", "scripts"):
-            if profile.name == "demeter" and folder == "scripts":
-                # The legacy setup entry point only runs from the checkout.
-                continue
             if (profile / folder).is_dir():
                 copy_resources(profile, profile / folder, staging)
         for entry in skills:

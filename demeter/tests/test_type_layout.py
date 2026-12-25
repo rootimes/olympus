@@ -5,7 +5,7 @@ import unittest
 
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/actions/render-markdown/scripts"
-spec = importlib.util.spec_from_file_location("type_stats", SCRIPTS / "type_statistics.py")
+spec = importlib.util.spec_from_file_location("type_stats", Path(__file__).resolve().parents[1] / "scripts/demeter_core/type_statistics.py")
 statistics = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(statistics)
 spec = importlib.util.spec_from_file_location("renderer", SCRIPTS / "render_markdown.py")

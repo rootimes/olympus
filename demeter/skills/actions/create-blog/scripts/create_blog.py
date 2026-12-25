@@ -2,36 +2,18 @@
 
 import argparse
 from datetime import datetime, timedelta, timezone
-import importlib.util
 import json
-import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
+from string import Template
 import sys
 
-
-MARKER = '.demeter-blog.json'
-
-
-def find_demeter(root=None):
-    candidates = [Path(root).expanduser().resolve()] if root is not None else Path(__file__).resolve().parents
-    for candidate in candidates:
-        if (candidate / 'templates/blog').is_dir() and (candidate / 'skills').is_dir():
-            return candidate
-    raise ValueError('Cannot find Demeter. Use --demeter with its source or installed plugin directory.')
-
-
-def load_build_module(root):
-    source = root / 'skills/actions/build-blog/scripts/build_blog.py'
-    if not source.is_file():
-        source = root / 'skills/build-blog/scripts/build_blog.py'
-    spec = importlib.util.spec_from_file_location('demeter_create_blog_builder', source)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
+# Installed plugins flatten skills/actions/<name> to skills/<name>.
+PLUGIN = next(p for p in Path(__file__).resolve().parents if p.name == "skills").parent
+sys.path.insert(0, str(PLUGIN / "scripts"))
+from demeter_core import require_runtime, site_discovery, staging
+from demeter_core.blog import MARKER, build_site, plugin_root
 
 
 def write_markdown(path, metadata, body):
@@ -43,7 +25,7 @@ def write_markdown(path, metadata, body):
 
 def create_blog(destination, *, demeter=None, theme='code-icu', title=None, copyright=None,
                 default_language=None, site_url='http://localhost:8877/', empty=False):
-    root = find_demeter(demeter)
+    root = plugin_root(demeter)
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', theme):
         raise ValueError('Theme name must use lowercase letters, digits and hyphens.')
     template = root / 'templates/blog' / theme
@@ -59,20 +41,7 @@ def create_blog(destination, *, demeter=None, theme='code-icu', title=None, copy
             config[key] = value.strip()
     if config['default_language'] not in config['languages']:
         raise ValueError('Default language must be one of the template languages.')
-    # Use the same URL validator as build-blog before creating any destination files.
-    builder_source = root / 'skills/actions/build-blog/scripts/site_discovery.py'
-    if not builder_source.is_file():
-        builder_source = root / 'skills/build-blog/scripts/site_discovery.py'
-    spec = importlib.util.spec_from_file_location('demeter_create_blog_discovery', builder_source)
-    discovery = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(discovery)
-    public_url = discovery.normalize_base_url(site_url)
-    staging_source = root / 'skills/actions/compile-article/scripts/staging.py'
-    if not staging_source.is_file():
-        staging_source = root / 'skills/compile-article/scripts/staging.py'
-    staging_spec = importlib.util.spec_from_file_location('demeter_create_blog_staging', staging_source)
-    staging = importlib.util.module_from_spec(staging_spec)
-    staging_spec.loader.exec_module(staging)
+    public_url = site_discovery.normalize_base_url(site_url)
     requested = Path(destination).expanduser()
     if requested.is_symlink():
         raise ValueError('Blog destination cannot be a symbolic link.')
@@ -115,20 +84,9 @@ def create_blog(destination, *, demeter=None, theme='code-icu', title=None, copy
                                 layout='type', lang=language, translation_key='type/practice', draft=False,
                                 description='示範資料，請替換為自己的紀錄。' if chinese else 'Example data; replace it with your own records.'),
                            f'| Date | WPM | acc |\n| --- | --- | --- |\n| {year}-01-01 | 60 | 97 |\n| {year}-01-02 | 65 | 98 |\n| {year}-01-03 | 62 | 99 |')
-        (stage / 'README.md').write_text(
-            '# ' + config['title'] + '\n\n'
-            '這是獨立的 Demeter blog，已套用 `' + theme + '` 完整網站模板。\n\n'
-            '編輯 `resource/<語言>/` 的 Markdown、`pages/home.<語言>.md` 首頁，以及 `.demeter-blog.json` 的網站設定。'
-            '`assets/`、`components/` 可直接修改；`html/` 與 `static/` 是產物。範例文章與打字資料可刪除或替換。\n\n'
-            '建置（`<Demeter>` 替換為來源或安裝後的 plugin 路徑；安裝版 skill 路徑省略 `actions/`）：\n\n'
-            '```sh\npython <Demeter>/skills/actions/build-blog/scripts/build_blog.py .\n'
-            'python -m http.server 8877 --bind 127.0.0.1 --directory static\n```\n\n'
-            '使用已安裝 Demeter 依賴的 Python。瀏覽 `http://localhost:8877/`。'
-            '正式部署前修改 `.env` 的 `SITE_URL` 再重建；CI 的同名環境變數優先。`.env` 不加入 Git，也不會部署。\n\n'
-            '公開的 article/type 內容會列入首頁、搜尋和 RSS；`draft: true` 不發布，`listed: false` 保留公開頁但不列入列表。'
-            '互譯版本使用相同 `translation_key`。各語言即使沒有文章也會有首頁與訂閱。\n\n'
-            '建置自動產生分頁、語言搜尋索引、各語言 `rss.xml`、根目錄預設語言 `rss.xml` 與 `sitemap.xml`。'
-            '頁面包含可拖曳的得墨忒耳閱讀工具、標籤搜尋與 type 圖表數值提示，不含 AI 問答。\n', encoding='utf-8')
+        template = Path(__file__).resolve().parents[1] / 'templates/project-readme.md'
+        guide = Template(template.read_text(encoding='utf-8')).substitute(title=config['title'], theme=theme)
+        (stage / 'README.md').write_text(guide, encoding='utf-8')
         if destination.exists() or destination.is_symlink():
             raise ValueError('Blog destination was created by another process; nothing was replaced.')
         stage.rename(destination)
@@ -149,24 +107,14 @@ def main():
     parser.add_argument('--build', action='store_true', help='Also build html/ and static/ after creating the blog')
     args = parser.parse_args()
     if args.build:
-        try:
-            import markdown_it
-            import minify_html
-            import yaml
-        except ImportError:
-            home = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
-            runtime = home / 'olympus/demeter/venv'
-            python = runtime / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
-            if python.is_file() and runtime.resolve() != Path(sys.prefix).resolve():
-                raise SystemExit(subprocess.call([str(python), str(Path(__file__).resolve()), *sys.argv[1:]]))
-            parser.exit(1, 'Install Demeter to prepare its blog build runtime.\n')
+        require_runtime("markdown_it", "minify_html", "yaml")
     try:
-        root = find_demeter(args.demeter)
+        root = plugin_root(args.demeter)
         result = create_blog(args.destination, demeter=root, theme=args.theme, title=args.title,
                              copyright=args.copyright, default_language=args.default_language,
                              site_url=args.site_url, empty=args.empty)
         if args.build:
-            result['build'] = load_build_module(root).build_site(Path(result['project']), demeter=root)
+            result['build'] = build_site(Path(result['project']), demeter=root)
         print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
     except (ValueError, OSError) as error:
         parser.exit(1, str(error) + '\n')

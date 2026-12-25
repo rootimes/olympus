@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 
-spec = importlib.util.spec_from_file_location('site_environment', Path(__file__).resolve().parents[1] / 'skills/actions/build-blog/scripts/site_environment.py')
+spec = importlib.util.spec_from_file_location('site_environment', Path(__file__).resolve().parents[1] / 'scripts/demeter_core/site_environment.py')
 environment = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(environment)
 

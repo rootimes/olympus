@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('test_demeter_staging', ROOT / 'skills/actions/compile-article/scripts/staging.py')
+spec = importlib.util.spec_from_file_location('test_demeter_staging', ROOT / 'scripts/demeter_core/staging.py')
 staging = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(staging)
 

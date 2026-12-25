@@ -7,7 +7,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 
-spec = importlib.util.spec_from_file_location('site_discovery', Path(__file__).resolve().parents[1] / 'skills/actions/build-blog/scripts/site_discovery.py')
+spec = importlib.util.spec_from_file_location('site_discovery', Path(__file__).resolve().parents[1] / 'scripts/demeter_core/site_discovery.py')
 discovery = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(discovery)
 

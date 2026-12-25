@@ -14,6 +14,19 @@ spec.loader.exec_module(renderer)
 
 
 class RenderMarkdownTests(unittest.TestCase):
+    def test_incomplete_dependency_retries_in_installed_runtime(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict("os.environ", {"CODEX_HOME": directory}):
+            runtime = Path(directory) / "olympus/demeter/venv"
+            python = runtime / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+            python.parent.mkdir(parents=True)
+            python.touch()
+            with patch("demeter_core.import_module", side_effect=ImportError("missing mdurl")), \
+                    patch("demeter_core.subprocess.call", return_value=0) as retry, \
+                    self.assertRaises(SystemExit) as result:
+                renderer.require_runtime("markdown_it")
+            retry.assert_called_once_with([str(python), *sys.argv])
+            self.assertEqual(result.exception.code, 0)
+
     def test_duplicate_summary_does_not_repeat_or_remove_original_opening(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -37,6 +37,19 @@ class BlogBuildTests(unittest.TestCase):
         with patch.dict('os.environ', {}, clear=True):
             return builder.build_site(root, demeter=ROOT)
 
+    def test_render_markdown_entry_point_can_still_be_passed_as_renderer(self):
+        script = ROOT / 'skills/actions/render-markdown/scripts/render_markdown.py'
+        spec = importlib.util.spec_from_file_location('legacy_renderer', script)
+        renderer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(renderer)
+        with tempfile.TemporaryDirectory() as directory, patch.dict('os.environ', {}, clear=True):
+            root = Path(directory)
+            self.make_project(root, {'en-US': 'English'})
+            self.write_page(root, lang='en-US', header='tags: [example]')
+            report = builder.build_site(root, renderer=renderer, demeter=ROOT)
+            self.assertEqual(report['pages'], 1)
+            self.assertTrue((root / 'static/en-US/posts/example/index.html').is_file())
+
     def test_empty_languages_still_have_complete_home_search_rss(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
