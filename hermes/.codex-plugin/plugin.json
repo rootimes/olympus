@@ -1,7 +1,7 @@
 {
   "name": "hermes",
   "version": "0.1.0",
-  "description": "Manage public relations, crisis responses, brand messaging, community feedback, marketing strategy and copy. Preview and deliver authorized social posts.",
+  "description": "Manage public relations, crisis responses, community feedback, marketing strategy and promotional copy. Coordinate social publication plans and reconcile delivery reports from Iris.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Hermes",

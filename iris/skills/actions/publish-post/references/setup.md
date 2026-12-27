@@ -13,10 +13,10 @@
 以下指令從 Olympus 根目錄執行。使用已安裝的技能時，將腳本路徑換成該技能目錄內的 `scripts/publish.py`。預設只做本機預覽並檢查變數格式，不會發送請求，也無法驗證帳號、媒體可讀性或發布權限。
 
 ```text
-python iris/skills/actions/publish-post/scripts/publish.py post.json
+python iris/skills/actions/publish-post/scripts/publish.py post.json --platform discord
 ```
 
-只有使用者明確授權發送指定稿件與素材，並確認環境設定對應獲授權的帳號或頻道後，才使用 `--publish`。未指定 `--platform` 時會處理檔案內所有平台，可重複加上此參數限縮範圍。下例只發送到 Discord。
+只有使用者明確授權發送指定稿件與素材，並確認環境設定對應獲授權的帳號或頻道後，才使用 `--publish`。未指定 `--platform` 時工具會處理檔案內所有平台，執行單筆工作時請明列該平台。此參數只能指定平台，實際帳號或頻道由環境設定決定。下例只發送到 Discord。
 
 ```text
 python iris/skills/actions/publish-post/scripts/publish.py post.json --platform discord --publish
