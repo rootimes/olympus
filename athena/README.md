@@ -3,9 +3,9 @@
 Use `codex --profile athena` for tickets and workflow planning. Ask for a ticket draft, a board operation, or an ordered plan with dependencies, ownership and acceptance criteria. Making a plan or assigning a ticket does not start development.
 
 See the [engineering skills guide](../docs/engineering-skills.md) for example requests.
-Use [delivery planning](skills/actions/plan-delivery/SKILL.md) for estimates and tradeoffs,
-[Git integration](skills/flows/integrate-changes/SKILL.md) for a diff, commit or pull request,
-and [the teamwork guide](references/teamwork.md) for handoffs, mentoring and retrospectives.
+Use [plan-delivery](skills/actions/plan-delivery/SKILL.md) for estimates, cost comparisons, priorities or a single [collaboration recommendation](references/teamwork.md).
+Use [deliver-change](skills/flows/deliver-change/SKILL.md) for scheduling, handoffs and acceptance across stages.
+Check a diff, commit or pull request with [Git integration](skills/flows/integrate-changes/SKILL.md).
 All three work without a board connection.
 
 ## Working directly in role tabs
@@ -21,7 +21,7 @@ shares its execution roles' skills. An executor uses its own skills to carry
 out a defined request and report evidence. Delegation is optional.
 
 Athena handles ticket lookups, drafts, templates, board changes and assignments.
-It can check progress against supplied evidence or delegate that check.
+For a progress check, use `nike:check-delivery` directly. Reuse its results when the version, scope and acceptance conditions still match. Use `nike:measure-delivery` for historical metrics.
 Close a ticket only when requested and authorized.
 Use a fresh context for Zeus with the relevant principles, documentation,
 technical evidence and confirmed decisions. Exclude ticket links, IDs and history. A documentation
@@ -35,6 +35,8 @@ scope and approval. Unapproved exceptions remain open.
 Zeus owns `principle/` and all project technical documentation, including
 README files, specifications, architecture decisions, API guides, test plans,
 runbooks and Wiki pages. Domain owners supply decisions and verify facts.
+Zeus uses Calliope for individual documents, Clio for decision histories
+and the governance flow for authoritative versions and coordinated page changes.
 When you start Zeus directly, Zeus can delegate parts of the work. Within
 Athena's team, Athena coordinates all delegation.
 
