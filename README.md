@@ -8,7 +8,7 @@ Olympus 提供 **12 個主神 profile**，包括專門建立與維護部落格�
 
 想知道一件工程工作該交給誰，可以查[軟體工程技能與驗收範例](docs/engineering-skills.md)。
 
-所有角色遵循[六項設計原則](principle/README.md#六項設計原則)。Profile 選擇技能，Action 交付可獨立驗收的成果，Flow 串接有依賴與判斷條件的階段。Script 執行可重複的操作，Reference 提供判斷依據，Template 提供產出格式。
+所有角色遵循[六項設計原則](principle/README.md#六項設計原則)及[四條共用技能規則](principle/README.md#四條共用技能規則)。Profile 依交付成果選技能。單項成果直接交給主責 Action，跨階段的 Flow 沿用已核實的成果。Script 執行可重複的操作，Reference 提供判斷依據，Template 提供產出格式。
 
 ## 十二神的寓意與分工
 
@@ -41,11 +41,11 @@ Olympus 提供 **12 個主神 profile**，包括專門建立與維護部落格�
 - **同一套 API**　改程式與介面契約找 Hephaestus，寫專案 API 文件找 Zeus。
 - **登入體驗**　「其他產品怎麼讓人試用？」找 Artemis 取材。「一定要先登入才能試用嗎？還有哪些做法，各有什麼取捨？」找 Dionysus 探索。「如何向新用戶說明已推出的訪客模式，並回應疑慮？」找 Hermes。
 - **部落格上線**　請 Demeter 整理文章並在本機建置網站，再由 Poseidon 依授權部署並查驗正式網址。另需對外宣布時，找 Hermes 規劃溝通方式。
-- **系統維護通知**　Poseidon [撰寫或修訂通知](poseidon/skills/actions/prepare-maintenance-notice/SKILL.md)，包括預告、延期和恢復通知。只要草稿就到此為止。要預覽已確認的 Discord 公告或將其送到指定頻道才找 Hermes。長期維運手冊由 Zeus 維護。
+- **系統維護通知**　Poseidon [撰寫或修訂通知](poseidon/skills/actions/prepare-maintenance-notice/SKILL.md)，包括預告、延期和恢復通知。只要草稿就到此為止。單一 Discord 公告的預覽或授權發送，Hermes 可直接用 [Iris 的發布技能](iris/skills/actions/publish-post/SKILL.md)。長期維運手冊由 Zeus 維護。
 
 執行角色只依既定要求工作、自驗並回報。遇到未決取捨時交回委託者，不能改原則、擴大範圍、再派工或核准交付。發布、推送或變更線上環境都需符合使用者授權。
 
-**所有專案技術文件都由 [Zeus](zeus/skills/flows/govern-wiki/SKILL.md) 撰寫、審閱與維護。** 包括 README、原始需求與驗收規格、架構決策、API 文件、測試計畫、部署與維運手冊及 Wiki。各領域主神負責技術判斷與事實核對。同一檔案同時只有一位作者。獨立審查由未參與實作的同領域代理負責。
+**Zeus 主責專案技術文件。** [文件治理](zeus/skills/flows/govern-wiki/SKILL.md)處理跨頁整理、收錄與權威版本判定。只改一篇 README、規格或手冊時直接用 Calliope 的[撰寫](calliope/skills/actions/write-technical-docs/SKILL.md)或[唯讀核對](calliope/skills/actions/verify-technical-docs/SKILL.md)技能。決策紀錄用 [Clio 的沿革整理](clio/skills/actions/record-history/SKILL.md)。各領域主神負責技術判斷與事實核對。同一檔案同時只有一位作者。獨立審查由未參與實作的同領域代理負責。
 
 ## 啟動團隊
 
@@ -102,24 +102,24 @@ Artemis 直接交付給你，你可以將想採用的做法交給相關角色。
 
 ## 創新與對外溝通
 
-這些工作都能獨立完成，沒有固定順序。以行銷活動為例，想跳脫折扣促銷的慣例，找 Dionysus [探索其他做法](dionysus/skills/flows/explore-alternatives/SKILL.md)。要選定受眾和渠道、規劃活動、撰寫文案或分析成效，找 Hermes [規劃行銷傳播](hermes/skills/flows/market-product/SKILL.md)。只要企劃或草稿時，工作就停在這裡。
+這些工作都能獨立完成。想跳脫折扣促銷的慣例，找 Dionysus [探索其他做法](dionysus/skills/flows/explore-alternatives/SKILL.md)。需要決定受眾、定位、渠道或評估成效，找 Hermes [規劃行銷活動](hermes/skills/flows/market-product/SKILL.md)。已有方向，只要一則邀請試用的貼文，直接[撰寫行銷文案](hermes/skills/actions/draft-marketing-copy/SKILL.md)，到草稿即止。
 
 以下兩位主神可個別安裝，也包含在 `olympus` 中。Athena 的開發流程不載入這些技能。
 
 | 啟動指令 | 用途 |
 | --- | --- |
 | `codex --profile dionysus` | 從不同領域發想替代方案，說明各自的前提與取捨，工作止於構想。可以質疑 Zeus 維護的原則，不能自行廢除原則或核准例外。 |
-| `codex --profile hermes` | 規劃公關與行銷、[撰寫對外回應](hermes/skills/flows/manage-public-relations/SKILL.md)、[整理社群回饋](hermes/skills/actions/analyze-feedback/SKILL.md)。需要發布時可預覽 Instagram、Discord、Threads 貼文，依授權發送並核對結果。詳見[發布分工](hermes/skills/flows/plan-publication/SKILL.md)與[串接設定](iris/skills/actions/publish-post/references/setup.md)。 |
+| `codex --profile hermes` | [說明已確認的事實與回應關切](hermes/skills/flows/manage-public-relations/SKILL.md)、[整理社群回饋](hermes/skills/actions/analyze-feedback/SKILL.md)。單篇定稿直接交給 Iris [預覽或依授權發送](iris/skills/actions/publish-post/SKILL.md)。多版本、多平台或需安排目的地時用[發布規劃](hermes/skills/flows/plan-publication/SKILL.md)。詳見[串接設定](iris/skills/actions/publish-post/references/setup.md)。 |
 
 ## 用 Demeter 建立部落格
 
 Demeter 可單獨安裝，也包含在 `olympus` 中。安裝程式會在獨立的 Python 虛擬環境中安裝建置所需的套件。只安裝 Athena 時不含 Demeter。
 
-在目標目錄執行 `codex --profile demeter`，例如「用 [Code ICU 主題](demeter/templates/blog/README.md)建一個中英文部落格，把這份筆記整理成中文文章，先在本機預覽」。Demeter 會套用[首頁、文章與打字紀錄版型](demeter/templates/layouts/README.md)，建置靜態網站並核對搜尋、RSS 和網站地圖。更新既有網站時，指定原專案即可。
+把 Markdown 放進 `resource/`，在它的上層目錄執行 `codex --profile demeter 啟動`。已有 `blog.json` 就直接重建。首次建站時，Demeter 會逐一詢問站名、署名、主要語言和網址，答完才建立設定並在本機建置。也可以[從終端啟動 Demeter](demeter/README.md#從-resource-建站)，建好後再進入對話。
 
 ## 安裝位置與更新
 
-安裝程式依 [Olympus 分類原則](principle/README.md) 打包技能，從各角色的 `profile.toml` 產生設定。預設安裝位置是 `~/.codex`，可用 `CODEX_HOME` 或 `--codex-home` 指定，啟動時請使用同一目錄。`--build-only` 可只打包技能。修改技能或角色指引後，重新安裝並開新對話。
+安裝程式依 [Olympus 分類原則](principle/README.md) 打包技能，將各角色的 `profile.toml` 和四條共用規則合成直接啟動與子代理使用的設定。預設安裝位置是 `~/.codex`，可用 `CODEX_HOME` 或 `--codex-home` 指定，啟動時請使用同一目錄。`--build-only` 只打包技能。修改共用規則後，請按下方指令更新角色並開新對話。
 
 重裝時只會覆寫指定角色和安裝範圍內的 Athena 設定，其他已有的 profile 與[進階執行入口](docs/executors.md)會保留。此次整理合併了部分技能，詳見[技能對照](docs/skill-migration.md)。升級既有團隊時可執行下列指令，同步更新各主神與 Hestia 的設定。它也會更新已安裝的執行入口，舊檔會備份到 `$CODEX_HOME/backups/`，自訂內容需自行合併。這個指令不會新增執行入口。
 

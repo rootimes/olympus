@@ -10,15 +10,15 @@
 | --- | --- |
 | [`athena:integrate-changes`](../athena/skills/flows/integrate-changes/SKILL.md) | 先查範圍與差異，通過檢查後按授權提交、推送並核對遠端。 |
 | [`zeus:govern-wiki`](../zeus/skills/flows/govern-wiki/SKILL.md) | 依決議與版本判斷適用頁面，完成整理後核對內容和連結。 |
-| [`hermes:plan-publication`](../hermes/skills/flows/plan-publication/SKILL.md) | 依清單核對預覽與發送授權，有送出才查驗送達結果。 |
+| [`hermes:plan-publication`](../hermes/skills/flows/plan-publication/SKILL.md) | 協調多平台、目的地或版本，依清單核對各項授權與送達結果。單篇定稿在單一平台直接用 `iris:publish-post`。 |
 
-Demeter 保留原有七個技能和命令列入口。共用渲染、打包及整站建置程式集中到 [scripts/demeter_core](../demeter/scripts/demeter_core/)，各動作按要求交付單項成果。
+Demeter 保留原有七個技能和命令列入口。共用渲染、打包及整站建置程式集中到 [scripts/demeter_core](../demeter/scripts/demeter_core/)，啟動網站與製作文章在 `generate-article` 內分開選擇。只需初始化、重建、原文轉檔、HTML 打包時，分別使用 `create-blog`、`build-blog`、`render-markdown`、`compile-article`。
 
 ## 舊名稱對照
 
 | 使用的主神 | 舊技能名稱 | 現行技能 | 可單獨請求的工作 |
 | --- | --- | --- | --- |
-| `athena` | `improve-teamwork` | [`plan-delivery`](../athena/skills/actions/plan-delivery/SKILL.md) | 交接、回顧、帶新人與改善提案 |
+| `athena` | `improve-teamwork` | [`plan-delivery`](../athena/skills/actions/plan-delivery/SKILL.md) | 回顧、帶新人與單項協作建議。跨角色交接用 `athena:deliver-change` |
 | `apollo` | `assess-requirement-change` | [`discover-specs`](../apollo/skills/flows/discover-specs/SKILL.md) | 既有需求的變更影響與驗收情境 |
 | `apollo` | `apollo:find-specs` | [`pythia:find-specs`](../pythia/skills/actions/find-specs/SKILL.md) | 找出需求依據與相互衝突的來源 |
 | `zeus` | `apollo:draft-spec` | [`calliope:write-technical-docs`](../calliope/skills/actions/write-technical-docs/SKILL.md) | 依已確認的需求撰寫規格草稿 |
