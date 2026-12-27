@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 from urllib.parse import quote, unquote, urlsplit
 
@@ -48,6 +49,8 @@ def is_link(path):
 
 
 def check_regular_tree(path):
+    if path.exists() and not path.is_dir():
+        raise ValueError(f'Expected a directory: {path}')
     if is_link(path) or any(is_link(child) for child in path.rglob('*')):
         raise ValueError(f'Blog inputs and outputs cannot contain symbolic links or junctions: {path}')
 
@@ -134,10 +137,21 @@ def is_listing_entry(page, language):
             and not metadata.get('draft', False) and metadata.get('listed', True))
 
 
+def child_links(page, published, stage):
+    """Directory pages can link to public descendants independently of feed membership."""
+    prefix = page['key'] + '/'
+    links = []
+    for child in published:
+        if child['lang'] == page['lang'] and child['key'].startswith(prefix):
+            href = relative_url(stage / child['route'], stage / page['route'])
+            links.append(f'<li><a href="{escape(href, quote=True)}">{escape(child["metadata"]["title"])}</a></li>')
+    return '<ul>' + ''.join(links) + '</ul>' if links else ''
+
+
 def validate_metadata(metadata, source, lang):
     if metadata.get('lang', lang) != lang:
         raise ValueError(f'Frontmatter lang must match its source directory: {source}')
-    for field in ('draft', 'listed'):
+    for field in ('draft', 'listed', 'list_children'):
         if field in metadata and not isinstance(metadata[field], bool):
             raise ValueError(f'Frontmatter {field} must be a boolean: {source}')
     identity = metadata.get('translation_key')
@@ -247,9 +261,9 @@ def build_site(project, renderer=None, demeter=None):
             lang = folder
             article = relative.relative_to(folder)
         else:
-            # A mistyped locale must not silently become a category on the default site.
+            # Reserve language codes without treating topics like AI or Go as locales.
             lang = metadata.get('lang', config['default_language'])
-            if lang not in languages or re.fullmatch(r'[A-Za-z]{2}(?:-[A-Za-z]{2})?', folder):
+            if lang not in languages or re.fullmatch(r'[a-z]{2}|[A-Za-z]{2}-[A-Za-z]{2}', folder):
                 raise ValueError(f'Content language is not configured: {relative}')
             article = relative
         validate_metadata(metadata, source, lang)
@@ -279,6 +293,8 @@ def build_site(project, renderer=None, demeter=None):
         stage.mkdir()
         asset_root = stage / '_site'
         chrome.copy_assets(asset_root, project_root=project, site=config)
+        if (asset_root / 'favicon.ico').is_file():
+            shutil.copy2(asset_root / 'favicon.ico', stage / 'favicon.ico')
         homepages = {lang: (config['languages'][lang], stage / lang / 'index.html') for lang in languages}
         for lang in languages:
             search = []
@@ -302,6 +318,8 @@ def build_site(project, renderer=None, demeter=None):
             context = chrome.context(destination, page['lang'], title, homepages,
                                      {lang: stage / other['route'] for lang, other in translations.items()}, asset_root, relative_url,
                                      layout=page['metadata']['layout'], discovery_root=stage, project_root=project, site=config)
+            if page['metadata'].get('list_children'):
+                context['section_links'] = child_links(page, pages, stage)
             result = renderer.render_markdown(page['source'], destination.parent, title=title, lang=page['lang'],
                                               layouts_dir=root / 'templates/layouts', page_context={**context, 'alternate_links': alternate})
             warnings.extend(result['warnings'])

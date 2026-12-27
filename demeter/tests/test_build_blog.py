@@ -48,6 +48,8 @@ class BlogBuildTests(unittest.TestCase):
                 'guide.markdown': '---\nlang: zh-TW\ntitle: 使用指南\n---\n# 內容',
                 'notes/journal.md': '~~~\n# Not a heading\n~~~\n\n## Notes',
                 'notes/week.md': '---\nlang: zh-TW\n---\n本週筆記\n========',
+                'AI/models.md': '# Model notes',
+                'Go/tools.md': '# Go tools',
                 'zh-TW/posts/article.md': '# 指定語系',
                 'later.md': '---\ndraft: true\n---\n# Private',
             }
@@ -56,14 +58,15 @@ class BlogBuildTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(text.encode('utf-8'))
             report = self.build(root)
-            self.assertEqual(report['pages'], 5)
+            self.assertEqual(report['pages'], 7)
             self.assertEqual(report['drafts_excluded'], ['resource/later.md'])
             self.assertFalse((root / 'static/en-US/later').exists())
             for name, text in sources.items():
                 self.assertEqual((root / 'resource' / name).read_bytes(), text.encode('utf-8'))
 
             expected = {
-                'en-US': {'start': 'First heading', 'notes/journal': 'journal'},
+                'en-US': {'start': 'First heading', 'notes/journal': 'journal',
+                          'AI/models': 'Model notes', 'Go/tools': 'Go tools'},
                 'zh-TW': {'guide': '使用指南', 'notes/week': '本週筆記', 'posts/article': '指定語系'},
             }
             for lang, titles in expected.items():
@@ -113,6 +116,22 @@ class BlogBuildTests(unittest.TestCase):
             self.assertEqual(report['pages'], 1)
             self.assertTrue((root / 'static/en-US/posts/example/index.html').is_file())
 
+    def test_directory_page_links_to_published_descendants_in_its_language(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_project(root)
+            self.write_page(root, 'about', header='list_children: true\nlisted: false')
+            self.write_page(root, 'about/people/a&b', header='listed: false')
+            self.write_page(root, 'about/hidden', header='draft: true')
+            self.write_page(root, 'about/english', lang='en-US')
+            self.write_page(root, 'about-us/other')
+            self.build(root)
+            page = (root / 'html/zh-TW/about/index.html').read_text(encoding='utf-8')
+            self.assertIn('href="people/a%26b/index.html">about/people/a&amp;b</a>', page)
+            for excluded in ('hidden/index.html', 'english/index.html', 'other/index.html'):
+                self.assertNotIn(excluded, page)
+            self.assertNotIn('about/people', (root / 'static/zh-TW/rss.xml').read_text(encoding='utf-8'))
+
     def test_build_uses_project_components_and_assets_without_running_project_scripts(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -124,6 +143,7 @@ class BlogBuildTests(unittest.TestCase):
             (root / 'components/site-footer.html').write_text(
                 '<footer>Custom footer <a href="${home_href}">Home</a></footer>', encoding='utf-8')
             (root / 'assets/site.css').write_text('body { color: navy; }', encoding='utf-8')
+            (root / 'assets/favicon.ico').write_bytes(b'icon')
             (root / 'scripts/site_chrome.py').write_text(
                 'raise RuntimeError("Project scripts must not be loaded")', encoding='utf-8')
 
@@ -137,6 +157,7 @@ class BlogBuildTests(unittest.TestCase):
             self.assertIn('Custom footer', home)
             self.assertIn('site-search', home)
             self.assertEqual((root / 'static/_site/site.css').read_bytes(), (root / 'assets/site.css').read_bytes())
+            self.assertEqual((root / 'static/favicon.ico').read_bytes(), b'icon')
 
     def test_empty_languages_still_have_complete_home_search_rss(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -226,6 +247,18 @@ class BlogBuildTests(unittest.TestCase):
                 self.build(root)
             for name, data in before.items():
                 self.assertEqual((root / name).read_bytes(), data)
+
+    def test_rebuild_keeps_existing_output_if_resource_is_a_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_project(root)
+            self.write_page(root)
+            self.build(root)
+            (root / 'resource').rename(root / 'source-backup')
+            (root / 'resource').write_text('not a directory', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'resource'):
+                self.build(root)
+            self.assertTrue((root / 'static/zh-TW/posts/example/index.html').is_file())
 
     def test_build_requires_blog_json_with_supported_generator(self):
         for problem in ('missing', 'wrong_generator'):

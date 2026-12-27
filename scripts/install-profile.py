@@ -366,6 +366,8 @@ def install(name, home, plugins, migrate_plane, refresh_profiles):
         print("Start any role directly, for example:")
         for entry in ("hephaestus", "hera", "athena", "hestia"):
             print(f"  codex --profile {entry}")
+    elif name == "demeter":
+        print("From the blog directory, run codex --profile demeter start")
     else:
         print(f"Start with: codex --profile {name}")
 

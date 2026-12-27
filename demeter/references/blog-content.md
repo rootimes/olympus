@@ -23,8 +23,11 @@
 遞迴讀取 `resource/` 下的 `.md` 和 `.markdown`，略過 `resource/original/` 和 `resource/assets/`。原稿留在原處，無須為了建置搬檔或補寫 frontmatter。
 
 - `resource/京都.md` 和 `resource/旅行/京都.md` 都可用 `lang` 指定已設定的語言，省略時使用 `default_language`。
+- 第一層的兩個小寫英文字母（如 `fr/`）及語言與地區代碼（如 `fr-FR/`）保留給語系，須先在 `blog.json` 設定。主題資料夾可用 `AI/`、`Go/` 或完整名稱。
 - `resource/zh-TW/旅行/京都.md` 使用目錄指定的語言。若填寫 `lang`，必須與語言目錄一致。
 - 標題依序取 `title`、第一個 H1、檔名。版型預設為 `article`，打字紀錄可指定 `layout: type`。
+- 文章頁可設定 `list_children: true`。例如 `zh-TW/about.md` 會在正文後列出 `zh-TW/about/` 下所有非草稿頁，包含 `listed: false` 的頁面。設為 `listed: false` 可讓目錄頁本身不出現在首頁、搜尋與 RSS。
+- 將網站圖示放在 `assets/favicon.ico`，建置時會同時產生根目錄的 `favicon.ico`。
 - 同一篇文章的譯本共用 `translation_key`，每種語言只能有一份。缺少譯本時保留其他語言的既有內容。
 
 ## 如何判讀產物
