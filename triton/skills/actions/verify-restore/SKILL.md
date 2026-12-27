@@ -1,13 +1,13 @@
 ---
 name: verify-restore
-description: Check evidence from a backup restore drill or perform an explicitly authorized restore into an isolated target. Report data consistency, measured downtime and recovery point gaps.
+description: Verify existing restore drill evidence and calculate measured gaps against supplied RTO and RPO targets. Perform a new isolated restore drill only when explicitly authorized.
 metadata:
   olympus-type: action
 ---
 
 # 核對隔離還原演練
 
-只要求核對既有結果時，使用提供的備份清單、演練紀錄和驗證證據。準備演練、驗證一致性或計算復原落差時，讀[隔離條件與復原證據](references/restore-evidence.md)。備份作業成功無法證明可還原。
+核對既有紀錄時保持唯讀，依[隔離條件與復原證據](references/restore-evidence.md)檢查備份清單、演練紀錄和一致性證據。沿用相同版本、環境、演練範圍與目標下可追溯的實測結果。若只改了目標，且計時與資料一致性的定義相同，沿用原始量測，僅更新差距。缺少目標時回報可確認的量測，交由 Poseidon 決定目標。備份作業成功無法證明可還原。
 
 實際演練須有使用者對備份來源、復原點、隔離目的地與操作的明確授權。先確認隔離、權限、解密及資料處理限制，條件不明時停在檢查結果。依既定程序還原，結果不明時查原作業與目的地狀態，不重複觸發。
 
@@ -15,4 +15,4 @@ metadata:
 
 ## 交付與驗收
 
-回報還原結果、資料一致性、RTO 與 RPO 差距、缺漏和留存項目。附上計時起訖與最後一致的復原點，明列哪些結果來自既有紀錄、哪些是本次演練實測。
+回報還原結果、資料一致性、缺漏和留存項目。附上版本、環境、演練範圍、紀錄來源、計時起訖與最後一致的復原點。RTO 與 RPO 各列目標、實測值、差距及證據限制，明列哪些結果來自既有紀錄、哪些是本次演練實測。
