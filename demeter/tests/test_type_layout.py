@@ -36,7 +36,7 @@ class TypingLayoutTests(unittest.TestCase):
         self.assertNotIn('class="trend"', dashboard)
         self.assertEqual(dashboard.count('<svg '), 2)
 
-    def test_malformed_hugo_separator_is_normalized_and_notes_preserved(self):
+    def test_markdown_table_with_extra_column_preserves_notes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "typing.md"

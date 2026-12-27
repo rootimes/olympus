@@ -8,14 +8,14 @@ import sys
 # Installed plugins flatten skills/actions/<name> to skills/<name>.
 PLUGIN = next(p for p in Path(__file__).resolve().parents if p.name == "skills").parent
 sys.path.insert(0, str(PLUGIN / "scripts"))
-from demeter_core import require_runtime
+from demeter_core import compiler, require_runtime
 from demeter_core.renderer import (
-    LAYOUT_PROCESSORS, article_metadata, compiler, home_collection, parse_frontmatter, render_markdown,
+    LAYOUT_PROCESSORS, article_metadata, home_collection, parse_frontmatter, render_markdown,
 )
 
 
 def main():
-    require_runtime("markdown_it", "minify_html", "yaml")
+    require_runtime("markdown_it", "yaml")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--output", type=Path, required=True, help="HTML working directory")

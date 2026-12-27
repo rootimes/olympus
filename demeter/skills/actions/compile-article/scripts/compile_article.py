@@ -1,4 +1,4 @@
-"""Build compact static files from designed HTML; also accept single HTML/MD files."""
+"""Package an HTML directory or minify one HTML file."""
 
 import argparse
 import json
@@ -22,8 +22,12 @@ def main():
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     source = args.source.resolve()
-    if source.suffix.lower() in (".md", ".markdown") or not args.no_minify:
-        require_runtime("markdown_it", "minify_html")
+    # Existing single-file Markdown commands delegate to the renderer.
+    markdown = source.is_file() and source.suffix.lower() in (".md", ".markdown")
+    if markdown:
+        require_runtime("markdown_it")
+    if not args.no_minify:
+        require_runtime("minify_html")
     if source.is_dir():
         output = (args.output or source.parent / "static").resolve()
         try:
@@ -32,18 +36,18 @@ def main():
             parser.exit(1, f"Cannot build static files: {error}\n")
         print(json.dumps(result, ensure_ascii=False))
         return
-    if source.suffix.lower() not in (".md", ".markdown", ".html", ".htm"):
-        parser.error("Expected an HTML working directory, an HTML file, or a Markdown file; read PDF resources before authoring HTML.")
-    if source.suffix.lower() in (".html", ".htm") and args.output is None:
+    if not markdown and source.suffix.lower() not in (".html", ".htm"):
+        parser.error("Expected an HTML working directory or file. Use render-markdown for Markdown articles.")
+    if not markdown and args.output is None:
         parser.error("Specify --output to keep the editable HTML source separate.")
     output = (args.output or source.with_suffix(".html")).resolve()
     if source == output:
-        parser.error("HTML output must differ from the Markdown source.")
+        parser.error("Output must differ from the source.")
     if output.exists() and not args.force:
         parser.error("Output already exists; use --force to regenerate it.")
     try:
         content = source.read_text(encoding="utf-8-sig")
-        if source.suffix.lower() in (".html", ".htm"):
+        if not markdown:
             html = minify_document(content, minify=not args.no_minify)
             original_bytes = len(content.encode("utf-8"))
         else:

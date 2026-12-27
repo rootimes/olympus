@@ -17,7 +17,7 @@ python <本-skill-目錄>/scripts/render_markdown.py <文章目錄>/resource/sou
 - 版型存放在 plugin 的 `templates/layouts/<layout>.html`。`--layouts-dir` 可指定專案版型目錄。新增版型前先讀[版型規格](../../../templates/layouts/README.md)。不存在的版型或無效設定會停止轉換。
 - 轉換前核對本機圖片與附件的實際路徑。若連結指向 `.env`、憑證、私人筆記或未授權的檔案，請先停下來確認可用的替代資源。
 - 相對路徑的本地圖片及附件會複製到 `html/assets/` 並改寫引用；缺少資源時停止。遠端與站點根路徑保持原樣，不下載。Markdown／HTML 頁面連結保持原樣並列入 warnings，需確認部署後目標存在。
-- 支援 CommonMark 與表格；原始 HTML 會顯示為文字。短碼與 Hugo/Vue 語法不做特殊解析；遇到這些內容，先另存處理過的 Markdown，不修改原稿。其他 frontmatter 欄位保留在原稿，不影響渲染。
+- 支援 CommonMark 與表格。原始 HTML 會顯示為文字。遇到自訂語法時，保留原稿，另存為標準 Markdown 再渲染。
 - 既有 `index.html` 需用 `--force` 才會覆寫。重轉會取代該頁的手動 HTML 修訂，不會清除其他檔案或舊資源。
 
 ## 交付與驗收

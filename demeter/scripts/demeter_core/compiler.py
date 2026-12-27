@@ -1,52 +1,18 @@
-"""Build compact static files from designed HTML; also accept single HTML/MD files."""
+"""Minify authored HTML and package a static article directory."""
 
-from html import escape
 import json
 from pathlib import Path
-from string import Template
 
 from .staging import staging_directory
 
 
-ARTICLE = Path(__file__).resolve().parents[2] / "templates/article"
-STYLE = (ARTICLE / "reading.css").read_text(encoding="utf-8")
-
-
 def compile_document(markdown, *, title=None, lang="zh-Hant", minify=True, resolve_asset=None,
                      layout_template=None, layout_context=None):
-    from markdown_it import MarkdownIt
-    import minify_html as minifier
-    parser = MarkdownIt("commonmark", {"html": False}).enable("table")
-    tokens = parser.parse(markdown)
-    if resolve_asset is not None:
-        for token in tokens:
-            for child in token.children or []:
-                attribute = "src" if child.type == "image" else "href" if child.type == "link_open" else None
-                if attribute and child.attrGet(attribute):
-                    child.attrSet(attribute, resolve_asset(child.attrGet(attribute)))
-    if title is None:
-        title = "Article"
-        for index, token in enumerate(tokens[:-1]):
-            if token.type == "heading_open" and token.tag == "h1":
-                inline = tokens[index + 1]
-                title = "".join(t.content for t in (inline.children or []) if t.type in ("text", "code_inline")) or inline.content
-                break
-    body_tokens = tokens
-    if layout_template and "${heading}" in layout_template and tokens and tokens[0].type == "heading_open" and tokens[0].tag == "h1":
-        inline = tokens[1]
-        heading_text = "".join(t.content for t in (inline.children or []) if t.type in ("text", "code_inline")) or inline.content
-        if heading_text == title:
-            body_tokens = tokens[3:]
-    body = parser.renderer.render(body_tokens, parser.options, {})
-    if layout_template is None:
-        layout_template = (ARTICLE / "standalone.html").read_text(encoding="utf-8")
-    context = {"navigation": "", "alternate_links": "", "section_links": "",
-               "site_assets": "", "site_ui": "", "site_footer": "", **(layout_context or {})}
-    context.update(title=escape(title), lang=escape(lang, quote=True), body=body, style=STYLE,
-                   heading=f"<h1>{escape(title)}</h1>")
-    document = Template(layout_template).substitute(context)
-    result = minifier.minify(document, minify_css=True, keep_closing_tags=True) if minify else document
-    return result, len(document.encode("utf-8"))
+    """Preserve the original single-file API for callers of compile_article.py."""
+    from .renderer import render_document
+    document = render_document(markdown, title=title, lang=lang, resolve_asset=resolve_asset,
+                               layout_template=layout_template, layout_context=layout_context)
+    return minify_document(document, minify=minify), len(document.encode("utf-8"))
 
 
 MANIFEST = ".demeter-static.json"

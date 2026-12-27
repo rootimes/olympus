@@ -1,13 +1,13 @@
 ---
 name: compile-article
-description: Build deployment-ready static files from an AI-authored HTML working directory, minifying HTML and inline CSS while preserving layout and copying local assets. Use after article writing or layout edits.
+description: Package an existing HTML directory or minify one HTML file. Preserve the authored layout, inline CSS and local assets.
 metadata:
   olympus-type: action
 ---
 
 # 建置靜態部署檔
 
-使用本 skill 隨附的 `scripts/compile_article.py`，從 AI 加工完成的 `html/` 產生 `static/`。腳本位置相對於本 SKILL.md，依實際已載入 skill 的目錄解析。
+輸入為已完成的 HTML。只有 Markdown 時，原文轉換由 `demeter:render-markdown` 負責。需要轉檔再打包時由 `demeter:generate-article` 協調。指定打包既有 HTML 時直接從該份成品開始，保留手動排版。
 
 ```sh
 python <本-skill-目錄>/scripts/compile_article.py <文章目錄>/html --output <文章目錄>/static
@@ -20,7 +20,7 @@ python <本-skill-目錄>/scripts/compile_article.py <文章目錄>/html --outpu
 - `--no-minify` 可產生未壓縮的比較版本。
 - 不會自行下載遠端資源或將 resource 內容全數公開。建置後檢查資源路徑與版面；只有部署平台接收檔案後才能稱為已發布。
 
-工具也支援單一 HTML 檔案輸入。Markdown 直接轉換是便利功能，不取代 `resource → AI HTML → static` 的主要流程。gzip/Brotli 是部署平台的傳輸壓縮，需另外設定。
+單一 HTML 檔案須指定不同的 `--output`。gzip/Brotli 是部署平台的傳輸壓縮，需另外設定。
 
 ## 交付與驗收
 

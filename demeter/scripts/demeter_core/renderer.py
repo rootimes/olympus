@@ -1,12 +1,60 @@
 """Render Markdown to editable html/index.html with a standard reading layout."""
 
 import hashlib
+from html import escape
 from pathlib import Path
 import re
+from string import Template
 import tomllib
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
-from . import article_metadata, compiler, home_collection, type_statistics
+from . import article_metadata, home_collection, type_statistics
+
+
+ARTICLE = Path(__file__).resolve().parents[2] / "templates/article"
+STYLE = (ARTICLE / "reading.css").read_text(encoding="utf-8")
+
+
+def markdown_parser():
+    """Use the same syntax for asset validation, listings and rendering."""
+    from markdown_it import MarkdownIt
+    return MarkdownIt("commonmark", {"html": False}).enable("table")
+
+
+def first_heading(tokens):
+    """Read the first Markdown H1 as plain text for both articles and site listings."""
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open" and token.tag == "h1":
+            inline = tokens[index + 1]
+            return "".join(t.content for t in (inline.children or []) if t.type in ("text", "code_inline")) or inline.content
+    return None
+
+
+def render_document(markdown, *, title=None, lang="zh-Hant", resolve_asset=None,
+                    layout_template=None, layout_context=None):
+    parser = markdown_parser()
+    tokens = parser.parse(markdown)
+    if resolve_asset is not None:
+        for token in tokens:
+            for child in token.children or []:
+                attribute = "src" if child.type == "image" else "href" if child.type == "link_open" else None
+                if attribute and child.attrGet(attribute):
+                    child.attrSet(attribute, resolve_asset(child.attrGet(attribute)))
+    heading = first_heading(tokens)
+    if title is None:
+        title = heading or "Article"
+    body_tokens = tokens
+    if (layout_template and "${heading}" in layout_template and heading == title
+            and tokens and tokens[0].type == "heading_open" and tokens[0].tag == "h1"):
+        body_tokens = tokens[3:]
+    body = parser.renderer.render(body_tokens, parser.options, {})
+    if layout_template is None:
+        layout_template = (ARTICLE / "standalone.html").read_text(encoding="utf-8")
+    context = {"navigation": "", "alternate_links": "", "section_links": "",
+               "site_assets": "", "site_ui": "", "site_footer": "", **(layout_context or {})}
+    context.update(title=escape(title), lang=escape(lang, quote=True), body=body, style=STYLE,
+                   heading=f"<h1>{escape(title)}</h1>")
+    return Template(layout_template).substitute(context)
 
 
 def prepare_markdown(markdown, lang, metadata=None):
@@ -92,9 +140,8 @@ def render_markdown(source, output, *, title=None, lang=None, layout=None, layou
         return urlunsplit(("", "", quote(relative), parsed.query, parsed.fragment))
 
     try:
-        document, _ = compiler.compile_document(content, title=title, lang=lang,
-                                               minify=False, resolve_asset=resolve_asset,
-                                               layout_template=layout_template, layout_context=layout_context)
+        document = render_document(content, title=title, lang=lang, resolve_asset=resolve_asset,
+                                   layout_template=layout_template, layout_context=layout_context)
     except KeyError as error:
         raise ValueError(f"Unknown layout placeholder: {error}") from error
     # Resolve every input before touching the existing working HTML.

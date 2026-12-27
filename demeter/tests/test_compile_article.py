@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/actions/compile-article/scripts/compile_article.py"
@@ -46,6 +47,20 @@ class ArticleParser(HTMLParser):
 
 
 class CompilerTests(unittest.TestCase):
+    def test_only_legacy_markdown_input_uses_the_shared_renderer(self):
+        from demeter_core import renderer
+
+        with patch.object(renderer, "render_document", wraps=renderer.render_document) as render:
+            plain, _ = compiler.compile_document("# Title", minify=False)
+            render.assert_called_once()
+            render.reset_mock()
+            with tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "html"
+                source.mkdir()
+                (source / "index.html").write_text(plain, encoding="utf-8")
+                compiler.build_static(source, Path(directory) / "static")
+                render.assert_not_called()
+
     def test_static_build_keeps_authored_layout_and_copies_assets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
