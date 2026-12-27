@@ -1,20 +1,41 @@
 # Demeter
 
-Demeter 負責建立和維護部落格、整理文章，並在本機建置與驗證靜態網站。啟動 `codex --profile demeter` 後，可以直接交代建站或修訂內容的需求。需要部署時，將驗證過的 `static/` 交給 [Poseidon](../poseidon/README.md)，由他依使用者授權部署並核對線上版本。
+Demeter 負責建立和維護部落格、整理文章，並在本機建置與驗證靜態網站。需要部署時，將驗證過的 `static/` 交給 [Poseidon](../poseidon/README.md)，由他依使用者授權部署並核對線上版本。
+
+## 從 resource 建站
+
+[安裝 Demeter](#安裝與啟動) 後，把文章放進 `resource/`，例如 `resource/第一篇.md` 或 `resource/旅行/京都.markdown`。在 **`resource/` 的上層目錄** 執行下列指令，讓 Demeter 建置部落格。
+
+```sh
+codex --profile demeter 啟動
+```
+
+- 已有 `blog.json` 時直接重建。設定有誤時會指出問題，保留原檔與上次建置的成果。
+- 缺少 `blog.json` 時會一次問一題。依序是站名（預設為資料夾名稱）、署名（預設為站名）、主要語言（預設 `zh-TW`，可選 `en-US`）及網址（預設 `http://localhost:8877/`）。可回答「全部用預設」。取消或尚未答完時不寫入檔案。
+
+首次設定完成後，Demeter 會在目前目錄建立 `blog.json`，缺少 `resource/` 才建立空目錄。原稿留在原處，不加入範例。預設使用 [Code ICU](templates/blog/code-icu/README.md) 主題，保留中英文兩種語言。建置後可在 `static/` 預覽網站，並在 `build-report.json` 查看結果。
+
+也可以在同一目錄執行下列指令，先在終端完成建置，再開啟 Demeter 對話。請將 `<Demeter>` 換成 Demeter 原始碼或已安裝的 plugin 目錄。
+
+```sh
+python "<Demeter>/scripts/start.py"
+```
+
+終端提問時按 Enter 採用該題預設值，按 Ctrl+C 或輸入 `/cancel` 取消。只建置、不開啟對話時加上 `--build-only`。若只執行 `codex --profile demeter`，則會等待第一則訊息，此時也能直接交代單篇文章任務。
 
 ## 依交付成果選擇技能
 
 | 類型 | 需求 | 技能 | 驗收成果 |
 | --- | --- | --- | --- |
-| Flow | 從素材完成一篇獨立文章或部落格文章 | [generate-article](skills/flows/generate-article/SKILL.md) | 依素材決定是否查證、撰稿與套版，核對指定成品的內容、來源與版面 |
+| Flow | 啟動部落格，或從素材製作文章 | [generate-article](skills/flows/generate-article/SKILL.md) | 啟動時只補齊設定並建置。製作文章時才依素材決定查證、撰稿與套版，核對指定成品 |
 | Action | 查證筆記、PDF 或資料中的主張 | [research-topic](skills/actions/research-topic/SKILL.md) | 附來源與待確認事項的研究筆記 |
 | Action | 依現有素材撰寫或修訂草稿 | [draft-article](skills/actions/draft-article/SKILL.md) | 可編輯的 Markdown 或自訂 HTML 草稿 |
 | Action | 保留完稿原文，將 Markdown 套版 | [render-markdown](skills/actions/render-markdown/SKILL.md) | 單篇 `html/index.html` 和本機附件 |
 | Action | 壓縮打包現有的單篇 HTML | [compile-article](skills/actions/compile-article/SKILL.md) | 保留既有版面的單篇 `static/` |
-| Action | 建立新的部落格專案 | [create-blog](skills/actions/create-blog/SKILL.md) | 專案設定、各語系首頁、內容目錄與主題資源 |
+| Action | 在目前目錄設定部落格或建立新專案 | [create-blog](skills/actions/create-blog/SKILL.md) | `blog.json` 與內容目錄，新專案另附可編輯的主題資源 |
 | Action | 從現有部落格原稿重建整站 | [build-blog](skills/actions/build-blog/SKILL.md) | 整站 `html/`、`static/` 與建置報告，含搜尋與 RSS 檢查 |
 
-只要求一項成果時，完成該項驗收就停止。整站建置和單篇轉檔、打包共用 [Python 程式](scripts/demeter_core/)，無須為每篇文章分別呼叫技能。
+只要求一項成果時，完成該項驗收就停止。只要求重建卻找不到設定時，回報缺口並保留現況。指定「啟動」才會在缺少設定時進入[首次設定](references/blog-content.md#首次設定)。需要建立新站並放入首篇文章時，先完成原稿，再建置一次。整站建置和單篇轉檔、打包共用 [Python 程式](scripts/demeter_core/)，無須為每篇文章分別呼叫技能。
 
 ## 單篇文章的目錄
 
@@ -57,42 +78,50 @@ PDF 文字可透過執行環境的 PDF 工具擷取，表格、圖像與掃描�
 
 ## 建立與維護部落格
 
-啟動 Demeter 後，可以直接說「幫我建一個叫『小島手記』的中英文 blog，把這段中文筆記放上去，在本機建好」。Demeter 會依素材選用技能，套用預設主題，建置後確認首頁、搜尋與 RSS 已收錄文章。
+### 在新目錄建立完整專案
 
-內建 [Code ICU 模板](templates/blog/code-icu/README.md) 採炭黑與芥末黃配色，附中英文首頁、文章與打字統計版型。建置時會產生每頁 10 筆的首頁列表、全文搜尋索引、RSS 與網站地圖。模板隨 plugin 打包，無須另外安裝 Hugo 或 VitePress。
-
-從 repository 根目錄，以已安裝 requirements 的 Python 建立並直接建置新 blog：
+若要一併取得可編輯的首頁、元件與主題資源，可從 Olympus 根目錄執行下列指令。目的地必須尚不存在。
 
 ```powershell
-python demeter/skills/actions/create-blog/scripts/create_blog.py ../my-blog --title "My Blog" --copyright "My Name" --build
+python demeter/skills/actions/create-blog/scripts/create_blog.py ../my-blog --title "My Blog" --copyright "My Name"
 ```
 
-預設加入可替換的雙語文章及一份 type 示例，`--empty` 只建立首頁；`--default-language en-US` 可選英文根首頁。目的地必須尚不存在，建立程序不覆寫既有專案。預設 `.env` 的 `SITE_URL` 為 `http://localhost:8877/`；可在建立時用 `--site-url https://example.com/blog/` 或稍後修改 `.env`。CI 的 `SITE_URL` 環境變數優先。正式網址只在建置時讀取，不會將 `.env` 打包或加入 Git。
+初始化完成後即可編輯內容。預設加入可替換的雙語文章與一份打字紀錄。加上 `--empty` 可略過範例，`--default-language en-US` 可選英文根首頁，`--site-url https://example.com/blog/` 可指定網站網址。
+
+下圖含[重建](#重建與預覽)後才出現的產物。既有腳本若已使用 `--build` 一次完成兩步，直接核對該次建置報告即可。
 
 ```text
 my-blog/
-├── .demeter-blog.json    主題、名稱、署名、語言與網站介紹
-├── .env / .env.example  網址設定與公開範例
-├── resource/<lang>/     一般文章、type 紀錄與其他 Markdown
-├── pages/               各語言首頁 Markdown
-├── components/          可修改的網站元件
-├── assets/              可修改的樣式、JS、Logo 與角色圖片
-├── html/                渲染產物
-└── static/              壓縮部署產物，含 RSS／sitemap
+├── blog.json          主題、名稱、署名、語言、網址與網站介紹
+├── resource/          Markdown 原稿，可分語言或主題存放
+├── pages/             各語言首頁 Markdown
+├── components/        可修改的網站元件
+├── assets/            可修改的樣式、JS、Logo 與角色圖片
+├── html/              渲染產物
+├── static/            壓縮部署產物，含 RSS 與網站地圖
+└── build-report.json  建置報告
 ```
 
-內容以 frontmatter 的 `layout`／`lang`／`translation_key` 定義版型與互譯關係。公開的 `article`／`type` 預設列入首頁、搜尋與 RSS，不綁定資料夾名稱；`listed: false` 保留公開頁但不收錄，`draft: true` 不發布。已設定的語言即使沒有文章仍有首頁、搜尋索引與 RSS。
+### 設定與收錄
 
-修改內容或網站元件後，以 `build-blog` 重建整站：
+Demeter 以專案根目錄的 `blog.json` 辨識部落格。既有專案若已使用 `demeter-blog-v1` 格式，將原設定檔更名為 `blog.json` 即可。若同名檔案已存在，先比對內容，避免覆寫。
+
+新站將網址存入 `blog.json` 的 `site_url`，不建立 `.env`。建置時依序採用環境變數 `SITE_URL`、既有 `.env` 中的 `SITE_URL`、`site_url`，都未指定才用 `http://localhost:8877/`。
+
+建置會遞迴讀取 `resource/` 下的 `.md` 和 `.markdown`，略過 `resource/original/` 和 `resource/assets/`。文章可省略 frontmatter。標題依序取 `title`、第一個 H1、檔名。一般目錄的文章可用 `lang` 指定語言，省略時使用主要語言。若放在 `resource/zh-TW/` 等語言目錄，填寫的 `lang` 必須與目錄一致。
+
+公開的 `article` 和 `type` 預設列入首頁、搜尋與 RSS。`listed: false` 保留公開頁但不收錄，`draft: true` 不產生公開頁。詳見[內容與收錄規則](references/blog-content.md)。
+
+### 重建與預覽
+
+修改內容或網站元件後，可從 Olympus 根目錄重建上例的網站，並啟動預覽伺服器。
 
 ```powershell
 python demeter/skills/actions/build-blog/scripts/build_blog.py ../my-blog
 python -m http.server 8877 --bind 127.0.0.1 --directory ../my-blog/static
 ```
 
-要讓 Demeter 持續維護既有站點，可在該 blog 目錄執行 `codex --profile demeter`，例如交代「在中文站新增一篇文章，重建後確認可以在首頁與 RSS 找到」。對使用 `.demeter-hugo.json` 的匯入站（例如 `demeter-blog`），一般文章放在 `resource/<語言>/posts/`，打字紀錄放在 `resource/<語言>/type/`。沿用現有語系、收錄與草稿規則，每次重建均包含原有內容。
-
-瀏覽 `http://localhost:8877/`。重建採暫存產物替換，刪文或轉草稿不會留下舊公開頁；不覆寫未標記為 Demeter 產物的目錄。新 blog 的元件與資源可以自行修改，缺少的檔案會回退至內建主題。現有獨立 blog 不會因模板更新而被覆寫。
+瀏覽 `http://localhost:8877/`。若專案沒有提供 `pages/`、`components/` 或 `assets/`，建置時會採用內建主題的首頁、元件或資源。刪文或轉草稿後，重建會移除過期的公開頁。未標記為 Demeter 產物的目錄不會被覆寫。
 
 原始碼中的動作放在 `skills/actions/<skill-name>/`，打包後的位置為 `skills/<skill-name>/`。建站與重建指令會自動尋找 Demeter 模板及技能，也可用 `--demeter` 指定 plugin 根目錄。
 
@@ -127,7 +156,6 @@ skills/
 
 ```sh
 python3 scripts/install-profile.py demeter
-codex --profile demeter
 ```
 
 原有入口仍可使用。Windows 執行 `.\demeter\install-plugin.ps1`，macOS 或 Linux 執行 `zsh demeter/install-plugin.zsh`。更新原始碼後，重新執行安裝指令並開啟新對話。
@@ -155,7 +183,7 @@ UTF-8、viewport 與內嵌響應式 CSS 的完整 HTML。預設取第一個 H1 �
 
 已有 `index.html` 需用 `--force` 重轉；不刪除其他檔案或未使用的舊資源。
 重轉會覆寫手動 HTML 修訂，內容修改宜回到 Markdown；若只編輯 HTML，之後直接
-使用 HTML 作為工作來源。原始 HTML 會轉義顯示；Hugo 短碼與 Vue 元件需先由 AI 另存處理後的 Markdown，再渲染，原檔保留。
+使用 HTML 作為工作來源。原始 HTML 會轉義顯示。若文章含有自訂語法，請保留原檔，另存為標準 Markdown 再渲染。
 
 ### 在文章開頭選版型
 
@@ -172,8 +200,8 @@ lang: zh-Hant
 ```
 
 frontmatter 不會出現在正文。優先順序為 CLI → frontmatter → 預設值，預設
-`layout: article`、`lang: zh-Hant`，標題取第一個 H1。也相容 Hugo 的 `+++` TOML
-frontmatter；其他 metadata 不影響渲染。不存在的版型或無效設定會停止轉換。
+`layout: article`、`lang: zh-Hant`，標題取第一個 H1。也支援以 `+++` 分隔的 TOML
+frontmatter。不存在的版型或無效設定會停止轉換。
 
 目前內建 `home` 首頁列表、`article` 一般文章與 `type` 打字統計版型，位於 `templates/layouts/`。新增
 `templates/layouts/<layout>.html` 後即可在 Markdown 指定名稱。詳見
@@ -215,12 +243,9 @@ python demeter/skills/actions/compile-article/scripts/compile_article.py article
 主要編輯來源是 html；請不要直接修訂 static，再期待重建時保留。交付 static
 目錄代表可供部署，不代表已上傳或發布。gzip/Brotli 傳輸壓縮需在部署平台設定。
 
-工具仍支援單檔 HTML 輸入（必須指定不同的 `--output`），以及 Markdown 直接轉
-HTML 的舊有便利用法；完整 Markdown 轉 HTML 請優先使用 `render-markdown`，
-它提供工作目錄與本地資源處理。兩者皆不會自動整理 raw 資料的論點。
+單檔 HTML 輸入必須指定不同的 `--output`。完稿 Markdown 統一用 `render-markdown` 產生可編輯的工作目錄並處理附件。舊版單檔 Markdown 指令仍可使用，轉換由同一套 [Markdown 渲染程式](scripts/demeter_core/renderer.py)處理，保留單檔輸出格式。
 
-建置使用 [minify-html](https://pypi.org/project/minify-html/)。Markdown 便利轉換
-使用 [markdown-it-py](https://pypi.org/project/markdown-it-py/)。
+Markdown 渲染使用 [markdown-it-py](https://pypi.org/project/markdown-it-py/)。HTML 打包使用 [minify-html](https://pypi.org/project/minify-html/)。
 
 ## 驗證
 
