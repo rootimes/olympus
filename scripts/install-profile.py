@@ -147,10 +147,22 @@ def disable_skills(paths):
     )
 
 
+def shared_instructions():
+    """The marked section is the sole source for the rules installed with every role."""
+    guide = (ROOT / "principle/README.md").read_text(encoding="utf-8")
+    start, end = "<!-- olympus-shared-start -->", "<!-- olympus-shared-end -->"
+    rules = guide.partition(start)[2].partition(end)[0].strip()
+    if (guide.count(start) != 1 or guide.count(end) != 1 or guide.index(start) > guide.index(end)
+            or re.findall(r"^(\d+)\. ", rules, re.MULTILINE) != ["1", "2", "3", "4"]):
+        raise ValueError("Expected four shared rules in principle/README.md.")
+    return rules
+
+
 def role_instructions(name):
     source = ROOT / name / "profile.toml"
     instructions = tomllib.loads(source.read_text(encoding="utf-8"))["developer_instructions"]
-    return f"developer_instructions = {toml_string(instructions.strip())}\n"
+    combined = instructions.strip() + "\n\n" + shared_instructions()
+    return f"developer_instructions = {toml_string(combined)}\n"
 
 
 def named_profile(name, global_servers=()):
@@ -158,6 +170,13 @@ def named_profile(name, global_servers=()):
     source = ROOT / name / "profile.toml"
     profile = source.read_text(encoding="utf-8")
     declared = tomllib.loads(profile)["plugins"]
+    # Keep all role-specific tables and comments. Use the same instructions as a child agent.
+    profile, replaced = re.subn(
+        r'(?ms)^developer_instructions\s*=\s*""".*?"""[ \t]*$',
+        lambda _: role_instructions(name).rstrip(), profile,
+    )
+    if replaced != 1:
+        raise ValueError(f"{name}: expected one multiline developer_instructions field.")
     for other in PROFILES:
         if f"{other}@olympus" not in declared:
             enabled = "true" if other in members(name) else "false"

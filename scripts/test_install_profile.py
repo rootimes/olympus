@@ -41,6 +41,57 @@ def links(page):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_shared_rules_apply_once_to_direct_and_delegated_roles(self):
+        installer = runpy.run_path(str(ROOT / "scripts/install-profile.py"))
+        rules = installer["shared_instructions"]()
+        self.assertEqual(re.findall(r"^(\d+)\. ", rules, re.MULTILINE), ["1", "2", "3", "4"])
+        for name in PROFILES:
+            with self.subTest(role=name):
+                source = tomllib.loads((ROOT / name / "profile.toml").read_text(encoding="utf-8"))
+                self.assertNotIn(rules, source["developer_instructions"])
+                expected = source["developer_instructions"].strip() + "\n\n" + rules
+                direct = tomllib.loads(installer["named_profile"](name))
+                child = tomllib.loads(installer["role_instructions"](name))
+                self.assertEqual(direct["developer_instructions"], expected)
+                self.assertEqual(child, {"developer_instructions": expected})
+                self.assertEqual({key.split("@")[0] for key, plugin in direct["plugins"].items()
+                                  if plugin["enabled"]}, scope(name))
+
+    def test_one_primary_action_for_each_shared_operation(self):
+        # The owner can use each executor action directly, without a local copy.
+        for owner, executors in PAIRS.items():
+            primary = {p.parent.name for p in (ROOT / owner / "skills/actions").glob("*/SKILL.md")}
+            source = tomllib.loads((ROOT / owner / "profile.toml").read_text(encoding="utf-8"))
+            routes = set(re.findall(r"\b[a-z]+:[\w-]+", source["developer_instructions"]))
+            for executor in executors:
+                actions = {p.parent.name for p in (ROOT / executor / "skills/actions").glob("*/SKILL.md")}
+                with self.subTest(owner=owner, executor=executor):
+                    self.assertTrue(primary.isdisjoint(actions))
+                    self.assertLessEqual({f"{executor}:{name}" for name in actions}, routes)
+                primary.update(actions)
+
+        # Protect the handoffs that can otherwise cause duplicate work.
+        handoffs = {
+            "athena:deliver-change": {"athena:plan-delivery", "nike:check-delivery"},
+            "zeus:govern-wiki": {"calliope:write-technical-docs", "calliope:verify-technical-docs", "clio:record-history"},
+            "demeter:generate-article": {"demeter:create-blog", "demeter:build-blog",
+                                         "demeter:render-markdown", "demeter:compile-article"},
+            "hermes:plan-publication": {"iris:publish-post"},
+            "hermes:market-product": {"hermes:draft-marketing-copy"},
+            "poseidon:plan-recovery": {"triton:verify-restore"},
+            "hera:test-change": {"argus:write-tests", "argus:run-tests"},
+            "argus:write-tests": {"argus:run-tests"},
+        }
+        for skill, targets in handoffs.items():
+            owner, name = skill.split(":")
+            path, = (ROOT / owner / "skills").glob(f"*/{name}/SKILL.md")
+            with self.subTest(skill=skill):
+                refs = set(re.findall(r"`([a-z]+:[\w-]+)`", path.read_text(encoding="utf-8")))
+                self.assertLessEqual(targets, refs)
+                for target in targets:
+                    provider, action = target.split(":")
+                    self.assertTrue((ROOT / provider / "skills/actions" / action / "SKILL.md").is_file())
+
     def test_help_lists_only_domain_profiles_and_bulk_install(self):
         command = [sys.executable, str(ROOT / "scripts/install-profile.py")]
         help_text = subprocess.check_output([*command, "--help"], encoding="utf-8")
@@ -60,6 +111,10 @@ class CatalogTests(unittest.TestCase):
             "demeter:research-topic", "demeter:draft-article",
             "demeter:render-markdown", "demeter:compile-article",
         })
+        # Only the flow chooses whether to initialize and then build.
+        for action, other in [("create-blog", "build-blog"), ("build-blog", "create-blog")]:
+            page = ROOT / "demeter/skills/actions" / action / "SKILL.md"
+            self.assertNotIn(f"demeter:{other}", page.read_text(encoding="utf-8"))
 
     def test_unknown_executor_is_rejected_before_install(self):
         with TemporaryDirectory() as directory:
@@ -298,8 +353,11 @@ class TeamInstallTests(unittest.TestCase):
         code_skills = {p.parent.name for p in skills["hephaestus"]}
         self.assertEqual(code_skills, {"analyze-source-code", "review-change", "design-code-architecture"})
         all_paths = set().union(*skills.values())
+        rules = runpy.run_path(str(ROOT / "scripts/install-profile.py"))["shared_instructions"]()
         base = json.dumps(self.codex("debug", "prompt-input"))
         team = json.dumps(self.codex("--profile", "athena", "debug", "prompt-input"))
+        self.assertIn(json.dumps(rules)[1:-1], team)
+        self.assertNotIn(json.dumps(rules)[1:-1], base)
         for name, paths in skills.items():
             with self.subTest(role=name):
                 self.assertTrue(paths)
@@ -316,7 +374,7 @@ class TeamInstallTests(unittest.TestCase):
                     disabled = {Path(rule["path"]) for rule in role["skills"]["config"] if not rule["enabled"]}
                     allowed = set().union(*(skills[member] for member in scope(name)))
                     self.assertEqual(disabled, all_paths - allowed)
-                self.assertEqual(role["developer_instructions"].strip(), source["developer_instructions"].strip())
+                self.assertEqual(role["developer_instructions"], source["developer_instructions"].strip() + "\n\n" + rules)
         self.assertNotIn("athena_plane", self.enabled_servers("athena"))
         self.assertFalse(self.enabled_servers("zeus") & {"plane", "athena_plane"})
         self.assertEqual(self.visible_skills("hera"), {"hera", "argus"})
@@ -382,6 +440,15 @@ class TeamInstallTests(unittest.TestCase):
             self.assertTrue((project / "static" / lang / "rss.xml").is_file())
         self.assertIn("Code ICU", (project / "README.md").read_text(encoding="utf-8"))
         self.assertFalse((project / "static/.env").exists())
+        # An installed startup can initialize in place and rebuild without repeating setup.
+        workdir = self.home.parent / "in-place"
+        workdir.mkdir()
+        for answers in ("全部用預設\n", ""):
+            subprocess.run([sys.executable, str(demeter / "scripts/start.py"), "--build-only"],
+                           input=answers, encoding="utf-8", cwd=workdir, capture_output=True, check=True,
+                           env=dict(os.environ, CODEX_HOME=str(self.home), PYTHONUTF8="1", PYTHONIOENCODING="utf-8"))
+            self.assertTrue((workdir / "static/index.html").is_file())
+            self.assertEqual(json.loads((workdir / "blog.json").read_text(encoding="utf-8"))["title"], workdir.name)
         # The standalone actions also work with the flattened plugin and no blog project.
         article = self.home.parent / "article"
         article.mkdir()
@@ -402,6 +469,10 @@ class TeamInstallTests(unittest.TestCase):
         self.assertIn(convention, links(tabs))
         self.assertIn("| `docs` | `zeus` |", convention.read_text(encoding="utf-8"))
         self.assertTrue((self.home / "zeus.config.toml").is_file())
+        rules = runpy.run_path(str(ROOT / "scripts/install-profile.py"))["shared_instructions"]()
+        for name in ENTRIES:
+            config = tomllib.loads((self.home / f"{name}.config.toml").read_text(encoding="utf-8"))
+            self.assertEqual(config["developer_instructions"].count(rules), 1, name)
         for role, executors in PAIRS.items():
             with self.subTest(role=role):
                 self.assertEqual(self.skill_names(role), source_skills(role))
@@ -416,6 +487,7 @@ class TeamInstallTests(unittest.TestCase):
                     self.assertTrue(path.is_relative_to(self.home / "olympus/roles"))
                     child = tomllib.loads(path.read_text(encoding="utf-8"))
                     self.assertTrue(child["developer_instructions"].startswith(f"You are {name.title()}"))
+                    self.assertEqual(child["developer_instructions"].count(rules), 1, name)
                     self.assertNotIn("agents", child)
                     disabled = {Path(rule["path"]) for rule in child["skills"]["config"] if not rule["enabled"]}
                     expected = {p for member in scope(role) - scope(name)
