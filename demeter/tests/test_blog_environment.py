@@ -10,6 +10,18 @@ spec.loader.exec_module(environment)
 
 
 class SiteEnvironmentTests(unittest.TestCase):
+    def test_project_url_is_used_only_when_no_override_is_set(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            url = 'https://example.com/blog/'
+            self.assertEqual(environment.load_site_url(root, {}, fallback=url), url)
+            (root / '.env').write_text('OTHER=1\n', encoding='utf-8')
+            self.assertEqual(environment.load_site_url(root, {}, fallback=url), url)
+            (root / '.env').write_text('SITE_URL=https://custom.example/\n', encoding='utf-8')
+            self.assertEqual(environment.load_site_url(root, {}, fallback=url), 'https://custom.example/')
+            with self.assertRaisesRegex(ValueError, 'SITE_URL'):
+                environment.load_site_url(root, {'SITE_URL': ''}, fallback=url)
+
     def test_env_file_quotes_comments_and_process_precedence(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

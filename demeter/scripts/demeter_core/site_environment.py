@@ -5,12 +5,15 @@ from pathlib import Path
 import re
 
 
-def load_site_url(project, environ=None):
+DEFAULT_SITE_URL = "http://localhost:8877/"
+
+
+def load_site_url(project, environ=None, *, fallback=None):
     environ = os.environ if environ is None else environ
     if "SITE_URL" in environ:
         value = environ["SITE_URL"].strip()
     else:
-        value = ""
+        value = fallback
         path = Path(project) / ".env"
         if path.is_file():
             for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
@@ -26,5 +29,5 @@ def load_site_url(project, environ=None):
                 else:
                     value = re.split(r"\s+#", raw, maxsplit=1)[0].strip()
     if not value:
-        raise ValueError("SITE_URL is required. Copy .env.example to .env and set the public site URL, or provide SITE_URL in the environment.")
+        raise ValueError("Set a valid site_url in blog.json or supply a nonempty SITE_URL override.")
     return value

@@ -1,21 +1,38 @@
 # 部落格內容與收錄規則
 
-## 專案與語言
+## 專案設定
 
-新站以 `.demeter-blog.json` 指定設定。只有缺少這個檔案時，才讀取 `.demeter-hugo.json` 且確認 `generator` 為 `demeter-hugo-v1`。新格式設定無效時應回報錯誤，不能改讀匯入設定掩蓋問題。匯入站沿用原有語言、預設語言與首頁標題。
+專案根目錄的 `blog.json` 是唯一的網站設定檔，`generator` 為 `demeter-blog-v1`。檔案必須是可讀的普通檔案。無效設定與缺少設定是兩種情況，不可覆蓋原檔。
 
-- 一般文章放在 `resource/<語言>/posts/<slug>.md`。打字紀錄放在 `resource/<語言>/type/`，使用 `type` 版型。
-- 首頁文案在 `pages/home.<語言>.md`。每個已設定的語言都要有首頁，即使該語言沒有已發表文章。
-- 文章在開頭填寫 `title`、`date`、`lang`、`layout`。語言要符合目錄。同一篇文章的不同譯本共用 `translation_key`，每種語言只能有一份。缺少譯本時保留其他語言既有內容。
-- `SITE_URL` 由建置程序的環境變數優先提供，未設定時使用專案的 `.env`。網址需包含部署子路徑。避免在報告中輸出設定檔或環境變數的完整內容。
+- 新站將網址存入 `site_url`。建置時依序採用環境變數 `SITE_URL`、既有 `.env` 中的 `SITE_URL`、`blog.json` 的 `site_url`、`http://localhost:8877/`。網址應包含部署子路徑。不要在報告中輸出完整環境設定。
+- 可用 `pages/home.<語言>.md`、`components/`、`assets/` 自訂首頁、元件和資源。未提供時使用內建主題。每個已設定的語言即使沒有文章也會產生首頁、搜尋索引與 RSS。
+
+## 首次設定
+
+在啟動目錄就地初始化時，依下表順序採用已確認的答案。預設主題為 Code ICU，保留中英文兩種語言。
+
+| 欄位 | 預設值 | 判準 |
+| --- | --- | --- |
+| 站名 `title` | 目前資料夾名稱，無名稱時用 My Blog | 非空文字 |
+| 署名 `copyright` | 選定的站名 | 非空文字 |
+| 主要語言 `default_language` | `zh-TW` | `zh-TW` 或 `en-US` |
+| 網址 `site_url` | `http://localhost:8877/` | 完整 HTTP 或 HTTPS 網址，保留子路徑，排除帳密、查詢參數及片段 |
+
+## Markdown 原稿
+
+遞迴讀取 `resource/` 下的 `.md` 和 `.markdown`，略過 `resource/original/` 和 `resource/assets/`。原稿留在原處，無須為了建置搬檔或補寫 frontmatter。
+
+- `resource/京都.md` 和 `resource/旅行/京都.md` 都可用 `lang` 指定已設定的語言，省略時使用 `default_language`。
+- `resource/zh-TW/旅行/京都.md` 使用目錄指定的語言。若填寫 `lang`，必須與語言目錄一致。
+- 標題依序取 `title`、第一個 H1、檔名。版型預設為 `article`，打字紀錄可指定 `layout: type`。
+- 同一篇文章的譯本共用 `translation_key`，每種語言只能有一份。缺少譯本時保留其他語言的既有內容。
 
 ## 如何判讀產物
 
 | 內容 | 可直接造訪 | 進入首頁列表、搜尋與 RSS |
 | --- | --- | --- |
 | `draft: true` | 否 | 否 |
-| `listed: false` 或 `hugo_section: true`，且非草稿 | 是 | 否 |
-| 一般站的 `article` 或 `type`，符合收錄條件 | 是 | 是 |
-| Hugo 匯入站的非草稿、非章節頁 | 是 | 只收錄 `posts/` 或 `type/` 下符合條件的內容 |
+| 非草稿且設有 `listed: false` | 是 | 否 |
+| 非草稿的 `article` 或 `type`，且 `listed` 為 `true` 或省略 | 是 | 是 |
 
-`listed: false` 仍會產生可造訪的頁面。需要保密的資料應留在作業範圍外。不要複製整個 `resource/original/` 到部署目錄。匯入站沿用原本的 favicon 與建置標記。
+`listed: false` 仍會產生可造訪的頁面。需要保密的資料應留在作業範圍外。不要複製整個 `resource/original/` 到部署目錄。

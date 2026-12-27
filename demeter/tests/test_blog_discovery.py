@@ -16,8 +16,7 @@ NS = {'sm': discovery.SITEMAP, 'xhtml': discovery.XHTML, 'atom': discovery.ATOM}
 
 
 def eligible(page, language):
-    return (page['lang'] == language and page['key'].startswith(('posts/', 'type/'))
-            and not page['metadata'].get('draft') and not page['metadata'].get('hugo_section'))
+    return page['lang'] == language and page['metadata'].get('listed', True)
 
 
 def page(language, key, **metadata):
@@ -37,10 +36,9 @@ class DiscoveryTests(unittest.TestCase):
                  tags=['spring', 'A & B'], lastmod=date(2026, 1, 3)),
             page('en-US', 'posts/example', title='English', description='English summary',
                  date=datetime(2025, 12, 31, 18, tzinfo=timezone.utc), translation_key='example'),
-            page('zh-TW', 'type/type2026', title='Type', date='2026-01-01T01:00:00+08:00'),
+            page('zh-TW', 'type/type2026', title='Type', layout='type', date='2026-01-01T01:00:00+08:00'),
             page('zh-TW', 'posts/draft', title='Draft', date='invalid draft date', draft=True),
-            page('zh-TW', 'posts', title='Section', hugo_section=True),
-            page('zh-TW', 'about', title='About'),
+            page('zh-TW', 'about', title='About', listed=False),
         ]
 
     def build(self, pages=None, base=BASE, description='Notes < & >'):
@@ -138,8 +136,9 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(root.tag, f'{{{discovery.SITEMAP}}}urlset')
         nodes = root.findall('sm:url', NS)
         urls = {node.findtext('sm:loc', namespaces=NS): node for node in nodes}
-        self.assertEqual(len(urls), 8)
-        self.assertEqual(report['sitemap']['urls'], 8)
+        self.assertEqual(len(urls), 7)
+        self.assertEqual(report['sitemap']['urls'], 7)
+        self.assertIn(BASE + 'zh-TW/about/index.html', urls)
         self.assertIn(BASE + 'zh-TW/page/2/index.html', urls)
         self.assertNotIn(BASE + 'index.html', urls)
         self.assertNotIn(BASE + 'zh-TW/posts/draft/index.html', urls)
