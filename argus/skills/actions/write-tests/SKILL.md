@@ -1,6 +1,6 @@
 ---
 name: write-tests
-description: Write or repair unit, integration, contract or end-to-end tests and fixtures for a specified behavior, regression or isolated test failure.
+description: Write or repair unit, integration, contract or end-to-end tests and fixtures. Return verification evidence for the updated cases and affected suites.
 metadata:
   olympus-type: action
 ---
@@ -13,4 +13,6 @@ metadata:
 
 ## 交付與驗收
 
-交付新增或修正的測試與必要資料，指出哪個斷言能揭露目標行為的偏差。用 `argus:run-tests` 執行目標案例與受影響的套件。回歸測試若能在不改動目前工作目錄的情況下驗證修正前後差異，保留兩次結果。回報檔案、命令、實際結果和未驗證部分。發現產品缺陷時保留失敗證據，交回委託者。
+依[測試證據的適用條件](../../../references/test-evidence.md)核對修改後的目標案例與受影響套件。須執行時只用 `argus:run-tests` 補足缺口，已有完整套件結果涵蓋新案例時不再單跑。修正偶發失敗時按原失敗條件複驗。若使用者限制只改檔或缺少可用環境，標明未驗證的部分。修正前的失敗可用於回歸比對，不能證明修改後的測試通過。
+
+交付新增或修正的測試、必要資料及對應的驗證紀錄，指出哪個斷言能揭露行為偏差。若能在不改動目前工作目錄的情況下驗證修正前後差異，保留兩次結果。發現產品缺陷時保留失敗證據，交回委託者。
